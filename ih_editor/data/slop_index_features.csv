@@ -1,0 +1,178 @@
+feature,area,extractor,used,reason,direction,cluster,fit_excess
+rare_word_share_incl_oov,Word choice,rare_word_share_incl_oov,1,,-1.0,2,-0.04846832086263869
+yule_k,Word choice,yule_k,1,,-1.0,4,-0.39614315918212
+hdd,Word choice,hdd,0,less than 80% coverage on fit papers in cs.CL | less than 80% coverage on fit papers in cs.CV | less than 80% coverage on fit papers in cs.LG,1.0,,0.7647385282941519
+zipf_sd,Word choice,zipf_sd,1,,-1.0,5,-0.27177185790114633
+hapax_share,Word choice,hapax_share,1,,1.0,0,0.6930137139829761
+words_per_clause,Word choice,words_per_clause,1,,-1.0,3,-0.06929719378990486
+mtld,Word choice,mtld,1,,1.0,1,0.7615303022279604
+dep_tree_depth_max,Syntax and clause structure,dep_tree_depth_max,1,,-1.0,26,-0.2554827679330754
+net_pos_transition_entropy,Syntax and clause structure,net_pos_transition_entropy,1,,-1.0,39,-0.08534089878086178
+np_appositive_per100,Syntax and clause structure,np_appositive_per100,1,,-1.0,11,-0.03926927203178162
+dep_xcomp_per100,Syntax and clause structure,dep_xcomp_per100,1,,-1.0,28,-0.23930132216482614
+pos_trigram_repeat_rate,Syntax and clause structure,pos_trigram_repeat_rate,1,,1.0,56,0.08053385866272825
+clause_embedding_depth_max,Syntax and clause structure,clause_embedding_depth_max,1,,-1.0,4,-0.04107793362381668
+dep_appos_per100,Syntax and clause structure,dep_appos_per100,1,,-1.0,11,-0.06416152730361073
+pp_chain_depth_mean,Syntax and clause structure,pp_chain_depth_mean,1,,-1.0,59,-0.1793541783292233
+dep_dobj_per100,Syntax and clause structure,dep_dobj_per100,1,,1.0,18,0.27892063374259624
+dep_aux_per100,Syntax and clause structure,dep_aux_per100,1,,-1.0,12,-0.2931789115892203
+dep_distance_mean,Syntax and clause structure,dep_distance_mean,1,,1.0,17,0.02587587832928998
+net_word_clustering,Syntax and clause structure,net_word_clustering,1,,-1.0,41,-0.24647761708808127
+sentence_type_fragment_share,Syntax and clause structure,sentence_type_fragment_share,1,,1.0,63,0.013934244420077874
+pos_adp_per100,Syntax and clause structure,pos_adp_per100,1,,-1.0,24,-0.37326691417286506
+dep_acl_per100,Syntax and clause structure,dep_acl_per100,1,,-1.0,6,-0.058860767733211715
+perfect_aspect_share,Syntax and clause structure,perfect_aspect_share,1,,-1.0,49,-0.06887935319799354
+pos_part_per100,Syntax and clause structure,pos_part_per100,1,,-1.0,54,-0.36702571678843254
+dep_prep_per100,Syntax and clause structure,dep_prep_per100,1,,-1.0,24,-0.40332841697846566
+dep_pobj_per100,Syntax and clause structure,dep_pobj_per100,1,,-1.0,23,-0.3603326868396572
+dep_distance_sd,Syntax and clause structure,dep_distance_sd,1,,-1.0,16,-0.08016507688021356
+ing_progressive_per100,Syntax and clause structure,ing_progressive_per100,1,,1.0,35,0.0314810644701834
+progressive_aspect_share,Syntax and clause structure,progressive_aspect_share,1,,1.0,35,0.04678940005073606
+pos_intj_per100,Syntax and clause structure,pos_intj_per100,1,,-1.0,53,-0.00016797109986568573
+pos_aux_per100,Syntax and clause structure,pos_aux_per100,1,,-1.0,51,-0.3071777401955204
+dep_amod_per100,Syntax and clause structure,dep_amod_per100,1,,1.0,10,0.46240903644516845
+clause_complement_per_sentence,Syntax and clause structure,clause_complement_per_sentence,1,,-1.0,2,-0.10078525390555677
+pos_adv_per100,Syntax and clause structure,pos_adv_per100,1,,1.0,9,0.0762855015948111
+ing_complement_per100,Syntax and clause structure,ing_complement_per100,1,,1.0,31,0.10051507582836981
+dep_advmod_per100,Syntax and clause structure,dep_advmod_per100,1,,1.0,9,0.13979040317932626
+np_relative_clause_share,Syntax and clause structure,np_relative_clause_share,1,,-1.0,7,-0.2796410573225409
+dep_advcl_per100,Syntax and clause structure,dep_advcl_per100,1,,-1.0,0,-0.008108645771263476
+clause_participial_or_complement_of_noun_per_sentence,Syntax and clause structure,clause_participial_or_complement_of_noun_per_sentence,1,,-1.0,6,-0.08273452241733648
+dep_head_final_share,Syntax and clause structure,dep_head_final_share,1,,1.0,19,0.24160274880220955
+net_word_assortativity,Syntax and clause structure,net_word_assortativity,1,,1.0,40,0.0034740628391740267
+dep_motif_entropy,Syntax and clause structure,dep_motif_entropy,1,,1.0,21,0.006696475405769085
+passive_share_of_predicates,Syntax and clause structure,passive_share_of_predicates,1,,-1.0,48,-0.18766272706349296
+nonfinite_clause_share,Syntax and clause structure,nonfinite_clause_share,1,,-1.0,29,-0.11966733737792896
+finite_clause_share,Syntax and clause structure,finite_clause_share,1,,1.0,29,0.11966733737792801
+passive_per_sentence,Syntax and clause structure,passive_per_sentence,1,,-1.0,47,-0.2286320580625055
+dep_nmod_spacy_per100,Syntax and clause structure,dep_nmod_spacy_per100,1,,-1.0,22,-0.06587153717280177
+pos_adj_per100,Syntax and clause structure,pos_adj_per100,1,,1.0,50,0.27948015161257983
+dep_relcl_per100,Syntax and clause structure,dep_relcl_per100,1,,-1.0,7,-0.2786283415415377
+clause_relative_per_sentence,Syntax and clause structure,clause_relative_per_sentence,1,,-1.0,7,-0.27122628867503157
+tense_switch_per_sentence,Syntax and clause structure,tense_switch_per_sentence,0,less than 80% coverage on fit papers in cs.CL | less than 80% coverage on fit papers in cs.LG,-1.0,,-0.13737381860720246
+clauses_per_sentence,Syntax and clause structure,clauses_per_sentence,1,,-1.0,5,-0.10299866896169936
+sentence_type_simple_share,Syntax and clause structure,sentence_type_simple_share,1,,-1.0,64,-0.018019422725088188
+clause_clausal_subject_per_sentence,Syntax and clause structure,clause_clausal_subject_per_sentence,1,,1.0,1,0.0554082693748299
+clause_embedding_depth_mean,Syntax and clause structure,clause_embedding_depth_mean,1,,-1.0,5,-0.10702890947402714
+pos_det_per100,Syntax and clause structure,pos_det_per100,1,,-1.0,52,-0.13456141390459256
+clause_adverbial_per_sentence,Syntax and clause structure,clause_adverbial_per_sentence,1,,-1.0,0,-0.02012348319821374
+ing_total_per100,Syntax and clause structure,ing_total_per100,1,,1.0,37,0.267429741817714
+np_postmodifier_share,Syntax and clause structure,np_postmodifier_share,1,,-1.0,44,-0.6175663634198899
+pos_verb_per100,Syntax and clause structure,pos_verb_per100,1,,1.0,58,0.4025437971517296
+np_stacked_modifier_share,Syntax and clause structure,np_stacked_modifier_share,1,,1.0,46,0.005452874691924088
+ing_other_per100,Syntax and clause structure,ing_other_per100,1,,1.0,33,0.03302607443314399
+dep_case_spacy_possessive_per100,Syntax and clause structure,dep_case_spacy_possessive_per100,0,no usable variation in 2022 fit paragraphs in cs.CL | no usable variation in 2022 fit paragraphs in cs.CV | no usable variation in 2022 fit paragraphs in cs.LG,0.0,,0.0
+dep_tree_depth_mean,Syntax and clause structure,dep_tree_depth_mean,1,,-1.0,27,-0.2919113117156331
+np_premodifiers_mean,Syntax and clause structure,np_premodifiers_mean,1,,1.0,45,0.2512511133985387
+net_word_mean_degree,Syntax and clause structure,net_word_mean_degree,1,,-1.0,42,-0.43740615213647843
+sentence_type_compound_complex_share,Syntax and clause structure,sentence_type_compound_complex_share,1,,1.0,61,0.16362580005964775
+pos_cconj_per100,Syntax and clause structure,pos_cconj_per100,1,,1.0,13,0.03301872539176545
+dep_cc_per100,Syntax and clause structure,dep_cc_per100,1,,1.0,13,0.07262920913768102
+dep_distance_max,Syntax and clause structure,dep_distance_max,1,,-1.0,16,-0.04736244822749972
+dep_ccomp_per100,Syntax and clause structure,dep_ccomp_per100,1,,1.0,14,0.16739536896108032
+ing_premodifier_per100,Syntax and clause structure,ing_premodifier_per100,1,,1.0,34,0.1512619849882148
+ing_reduced_relative_per100,Syntax and clause structure,ing_reduced_relative_per100,1,,-1.0,36,-0.05399748975356822
+clauses_per_t_unit,Syntax and clause structure,clauses_per_t_unit,1,,-1.0,8,-0.10263961262908583
+ing_trailing_comma_adjunct_per100,Syntax and clause structure,ing_trailing_comma_adjunct_per100,1,,1.0,38,0.34553745478781167
+np_length_mean,Syntax and clause structure,np_length_mean,1,,1.0,43,0.3017598051568104
+ing_adverbial_adjunct_per100,Syntax and clause structure,ing_adverbial_adjunct_per100,1,,1.0,30,0.3067090121310494
+pos_sconj_per100,Syntax and clause structure,pos_sconj_per100,1,,1.0,55,0.03702866743961869
+dep_mark_per100,Syntax and clause structure,dep_mark_per100,1,,-1.0,20,-0.11325818876937414
+clause_coordinate_per_sentence,Syntax and clause structure,clause_coordinate_per_sentence,1,,1.0,3,0.33663599124180416
+sentence_type_complex_share,Syntax and clause structure,sentence_type_complex_share,1,,-1.0,60,-0.21979156131796843
+dep_relation_entropy,Syntax and clause structure,dep_relation_entropy,1,,-1.0,25,-0.17433444355152114
+pos_trigram_top_share,Syntax and clause structure,pos_trigram_top_share,1,,1.0,57,0.05317652833185105
+ing_nominal_gerund_per100,Syntax and clause structure,ing_nominal_gerund_per100,1,,1.0,32,0.19363905946382412
+dep_conj_per100,Syntax and clause structure,dep_conj_per100,1,,1.0,15,0.1624115252949839
+sentence_type_compound_share,Syntax and clause structure,sentence_type_compound_share,1,,1.0,62,0.1801904562449067
+opening_type_entropy,Discourse and paragraphs,opening_type_entropy,1,,-1.0,19,-0.2454374774430991
+open_repeated_word_sentence_share,Discourse and paragraphs,open_repeated_word_sentence_share,1,,1.0,16,0.09299054168205138
+open_coordinator_share,Discourse and paragraphs,open_coordinator_share,1,,-1.0,11,-0.12355812554492025
+open_subject_share,Discourse and paragraphs,open_subject_share,1,,1.0,17,0.0762983671632821
+open_repeated_bigram_sentence_share,Discourse and paragraphs,open_repeated_bigram_sentence_share,1,,-1.0,15,-0.051918680323166023
+open_other_share,Discourse and paragraphs,open_other_share,0,unclassified sentence opening,1.0,,0.3810297251927821
+theme_constant_share,Discourse and paragraphs,theme_constant_share,0,less than 80% coverage on fit papers in cs.LG,-1.0,,-0.2395976030635197
+pdtb_expansion_unambiguous_per_sentence,Discourse and paragraphs,pdtb_expansion_unambiguous_per_sentence,1,,-1.0,21,-0.20237868170341086
+open_subordinate_share,Discourse and paragraphs,open_subordinate_share,1,,-1.0,18,-0.014768792438609952
+coordinator_clause_per_sentence,Discourse and paragraphs,coordinator_clause_per_sentence,1,,1.0,4,0.1811918701246353
+pdtb_expansion_per_sentence,Discourse and paragraphs,pdtb_expansion_per_sentence,1,,-1.0,20,-0.29352613063691896
+given_subject_share,Discourse and paragraphs,given_subject_share,1,,-1.0,7,-0.1623118126208358
+it_extraposition_per_sentence,Discourse and paragraphs,it_extraposition_per_sentence,0,no usable variation in 2022 fit paragraphs in cs.CL | no usable variation in 2022 fit paragraphs in cs.CV,1.0,,0.01120861627509894
+theme_new_share,Discourse and paragraphs,theme_new_share,0,less than 80% coverage on fit papers in cs.LG,1.0,,0.31213487772066245
+wh_cleft_per_sentence,Discourse and paragraphs,wh_initial_true_wh_cleft_per_sentence,0,no usable variation in 2022 fit paragraphs in cs.CV | no usable variation in 2022 fit paragraphs in cs.LG,-1.0,,-0.012072714236678635
+existential_there_per_sentence,Discourse and paragraphs,existential_there_per_sentence,1,,-1.0,6,-0.0488386736094924
+open_existential_share,Discourse and paragraphs,open_existential_share,1,,-1.0,6,-0.0488386736094924
+connective_sentence_initial_share,Discourse and paragraphs,connective_sentence_initial_share,1,,-1.0,1,-0.40930810626526554
+open_prepositional_share,Discourse and paragraphs,open_prepositional_share,1,,-1.0,14,-0.2191381341324038
+open_adverbial_share,Discourse and paragraphs,open_adverbial_share,1,,-1.0,9,-0.32148136044371733
+adjacent_lemma_overlap,Discourse and paragraphs,adjacent_lemma_overlap,1,,-1.0,0,-0.2959176096953156
+connective_unambiguous_total_per_sentence,Discourse and paragraphs,connective_unambiguous_total_per_sentence,1,,-1.0,3,-0.16867109928641036
+open_consecutive_same_word_share,Discourse and paragraphs,open_consecutive_same_word_share,1,,1.0,10,0.06453412012685358
+connective_total_per_sentence,Discourse and paragraphs,connective_total_per_sentence,1,,-1.0,2,-0.04645327396842482
+open_demonstrative_share,Discourse and paragraphs,open_demonstrative_share,1,,1.0,12,0.054931568371752344
+theme_linear_share,Discourse and paragraphs,theme_linear_share,0,less than 80% coverage on fit papers in cs.LG,-1.0,,-0.15255289335218455
+marker_dep_per_sentence,Discourse and paragraphs,marker_dep_per_sentence,1,,-1.0,8,-0.1312285225317782
+pdtb_temporal_per_sentence,Discourse and paragraphs,pdtb_temporal_per_sentence,1,,1.0,22,0.10548165477858584
+subordinator_per_sentence,Discourse and paragraphs,subordinator_per_sentence,1,,-1.0,24,-0.03524987235234021
+pdtb_temporal_unambiguous_per_sentence,Discourse and paragraphs,pdtb_temporal_unambiguous_per_sentence,1,,-1.0,23,-0.023639389873166144
+coref_mention_gap_chars_mean,Discourse and paragraphs,coref_mention_gap_chars_mean,0,less than 80% coverage on fit papers in cs.CL | less than 80% coverage on fit papers in cs.CV | less than 80% coverage on fit papers in cs.LG,-1.0,,-0.1536004847699262
+open_participial_share,Discourse and paragraphs,open_participial_share,1,,1.0,13,0.12132884055893818
+coref_unresolved_third_person_pronoun_share,Discourse and paragraphs,coref_unresolved_third_person_pronoun_share,0,less than 80% coverage on fit papers in cs.CL | less than 80% coverage on fit papers in cs.CV | less than 80% coverage on fit papers in cs.LG,-1.0,,-0.35696463477987567
+it_cleft_strict_per_sentence,Discourse and paragraphs,it_cleft_strict_per_sentence,0,no usable variation in 2022 fit paragraphs in cs.CL | no usable variation in 2022 fit paragraphs in cs.CV | no usable variation in 2022 fit paragraphs in cs.LG,0.0,,0.0
+end_weight_mean,Discourse and paragraphs,end_weight_mean,1,,-1.0,5,-0.028146986707638183
+colon_before_clause_per100,Punctuation and formatting,colon_role_clause_relation_per100,1,,1.0,0,0.28899394874010165
+colon_before_list_per100,Punctuation and formatting,colon_role_list_intro_per100,1,,1.0,1,0.09228633255567335
+parenthesis_open_per100,Punctuation and formatting,parenthesis_open_per100,1,,-1.0,9,-0.028984811706979696
+em_dash_per100,Punctuation and formatting,em_dash_per100,0,no usable variation in 2022 fit paragraphs in cs.LG,-1.0,,-0.018960133318425765
+comma_before_main_verb_per100,Punctuation and formatting,comma_before_main_verb_per100,1,,-1.0,4,-0.31905834566156344
+comma_per100,Punctuation and formatting,comma_per100,1,,1.0,8,0.024078416375429568
+comma_before_coordinator_per100,Punctuation and formatting,comma_before_coordinator_per100,1,,1.0,3,0.37698987034926335
+comma_appositive_per100,Punctuation and formatting,comma_appositive_per100,1,,-1.0,2,-0.05493850615294136
+comma_other_per100,Punctuation and formatting,comma_other_per100,1,,1.0,7,0.214695274494025
+semicolon_per100,Punctuation and formatting,semicolon_per100,1,,1.0,10,0.21165049249282442
+comma_nonrestrictive_relative_per100,Punctuation and formatting,comma_nonrestrictive_relative_per100,1,,-1.0,6,-0.32656375440752705
+comma_before_participial_tail_per100,Punctuation and formatting,comma_before_participial_tail_per100,1,,1.0,5,0.3605895731066513
+seq_treedepth_entropy,Rhythm and readability,seq_treedepth_entropy,1,,1.0,14,0.01943257514556751
+readability_gunning_fog,Rhythm and readability,readability_gunning_fog,1,,1.0,1,0.18850461655617268
+readability_automated_readability_index,Rhythm and readability,readability_automated_readability_index,1,,1.0,0,0.3212930593191854
+readability_flesch_kincaid_grade,Rhythm and readability,readability_flesch_kincaid_grade,1,,1.0,0,0.27438449607914844
+readability_smog_index,Rhythm and readability,readability_smog_index,1,,1.0,1,0.14558771012110286
+seq_clausect_entropy,Rhythm and readability,seq_clausect_entropy,1,,-1.0,4,-0.023144819638507494
+sentence_final_syllables_mean,Rhythm and readability,sentence_final_syllables_mean,1,,1.0,2,0.21888163157788065
+seq_clausect_cv,Rhythm and readability,seq_clausect_cv,1,,-1.0,3,-0.009453491462905054
+seq_clausect_burstiness,Rhythm and readability,seq_clausect_burstiness,1,,-1.0,3,-0.011062764768296091
+seq_commas_mean,Rhythm and readability,seq_commas_mean,1,,-1.0,8,-0.005482817633673749
+seq_sentlen_mean,Rhythm and readability,seq_sentlen_mean,1,,-1.0,11,-0.1887631327294319
+seq_sentlen_cv,Rhythm and readability,seq_sentlen_cv,1,,1.0,10,0.0750642768588555
+seq_treedepth_sd,Rhythm and readability,seq_treedepth_sd,1,,-1.0,16,-0.09795490812780605
+seq_commas_entropy,Rhythm and readability,seq_commas_entropy,1,,1.0,7,0.03000455229261137
+seq_sentlen_burstiness,Rhythm and readability,seq_sentlen_burstiness,1,,1.0,10,0.06843788151437658
+seq_treedepth_cv,Rhythm and readability,seq_treedepth_cv,1,,1.0,13,0.0641804796436817
+seq_treedepth_burstiness,Rhythm and readability,seq_treedepth_burstiness,1,,1.0,13,0.03707119008794471
+seq_commas_burstiness,Rhythm and readability,seq_commas_burstiness,0,less than 80% coverage on fit papers in cs.CL | less than 80% coverage on fit papers in cs.LG,1.0,,0.006378184941543792
+seq_clausect_sd,Rhythm and readability,seq_clausect_sd,1,,-1.0,6,-0.015041539261654682
+seq_treedepth_mean,Rhythm and readability,seq_treedepth_mean,1,,-1.0,15,-0.36960618828756725
+seq_commas_sd,Rhythm and readability,seq_commas_sd,1,,-1.0,9,-0.020781739779601183
+words_per_sentence_mean,Rhythm and readability,words_per_sentence_mean,1,,-1.0,17,-0.2029353378990276
+seq_sentlen_sd,Rhythm and readability,seq_sentlen_sd,1,,-1.0,12,-0.03643577521856773
+seq_commas_cv,Rhythm and readability,seq_commas_cv,0,less than 80% coverage on fit papers in cs.CL | less than 80% coverage on fit papers in cs.LG,-1.0,,-0.048014710248696434
+seq_clausect_mean,Rhythm and readability,seq_clausect_mean,1,,-1.0,5,-0.0471534741623334
+rst_units_per100,Discourse trees,rst_units_per100,1,,1.0,18,0.1998704882337939
+rst_normalized_depth,Discourse trees,rst_normalized_depth,1,,1.0,0,0.07548013432624207
+rst_share_attribution,Discourse trees,rst_share_attribution,1,,1.0,1,0.010670634341674201
+rst_share_background,Discourse trees,rst_share_background,1,,1.0,2,0.11004981718127392
+rst_share_cause,Discourse trees,rst_share_cause,1,,1.0,3,0.08273271862608586
+rst_share_comparison,Discourse trees,rst_share_comparison,1,,1.0,4,0.02638251452362594
+rst_share_condition,Discourse trees,rst_share_condition,1,,-1.0,5,-0.0022902330754185304
+rst_share_contrast,Discourse trees,rst_share_contrast,1,,1.0,6,0.13723843981136874
+rst_share_elaboration,Discourse trees,rst_share_elaboration,1,,-1.0,7,-0.20983338312724018
+rst_share_enablement,Discourse trees,rst_share_enablement,1,,-1.0,8,-0.29137411197192803
+rst_share_evaluation,Discourse trees,rst_share_evaluation,1,,-1.0,9,-0.042971825265542274
+rst_share_explanation,Discourse trees,rst_share_explanation,1,,-1.0,10,-0.03591400971573275
+rst_share_joint,Discourse trees,rst_share_joint,1,,1.0,11,0.43352926527770747
+rst_share_manner-means,Discourse trees,rst_share_manner-means,1,,-1.0,12,-0.0539038157386482
+rst_share_same-unit,Discourse trees,rst_share_same-unit,1,,-1.0,13,-0.07902154981790822
+rst_share_summary,Discourse trees,rst_share_summary,1,,-1.0,14,-0.03287275805629476
+rst_share_temporal,Discourse trees,rst_share_temporal,1,,1.0,15,0.09865487808777895
+rst_share_textual-organization,Discourse trees,rst_share_textual-organization,1,,-1.0,16,-0.008419423334164238
+rst_share_topic-comment,Discourse trees,rst_share_topic-comment,1,,1.0,17,0.02006746427676245

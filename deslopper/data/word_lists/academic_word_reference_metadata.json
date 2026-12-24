@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-09-25T04:36:36Z",
+  "method": {
+    "tokenization": "lowercased exact alphabetic surface forms with internal apostrophes",
+    "academic_idf": "natural log((number of papers + 1)/(papers containing word + 1)) + 1",
+    "status_thresholds": {
+      "established_academic_use": "at least 5 papers",
+      "attested_academic_use": "2 to 4 papers",
+      "rare_academic_use": "1 paper",
+      "absent_from_reference": "0 papers"
+    }
+  },
+  "academic": {
+    "path": "225 published third-party papers (not distributed)",
+    "sha256": "90aef56987ad9a13999d6436d95b5d0e53c2eca7d3425a43ed71453e8e93b137",
+    "rows": 3186,
+    "papers": 225,
+    "tokens": 346278,
+    "description": "225 published third-party papers, 3,186 paragraphs"
+  },
+  "older_pilot": {
+    "manifest": "public pre-2023 paper manifest",
+    "manifest_sha256": "9b750906aeaf4025dad9099ca88c46312a38d6eb25f2a67e7f13931db12a2589",
+    "manifest_papers": 20,
+    "matched_papers": 20,
+    "rows": 253,
+    "tokens": 26335,
+    "boundary": "high or medium confidence pre-2022 pilot, not the complete 60-paper pre-2022 census"
+  },
+  "vocabulary_rows": 12706,
+  "output": "derived academic word reference (paper-side columns only)",
+  "public_build": "The public build ships no data derived from assistant chat. The assistant-contrast columns and the assistant-chat word lists are not included."
+}

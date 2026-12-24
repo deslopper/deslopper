@@ -1,0 +1,3 @@
+# Words always flagged for REVIEW by the quick scan (maintainer over-flag preference). One per line.
+factorial
+consequently

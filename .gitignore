@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.deslopper/
+assets/
+*.sqlite
+release-assets/
+release/

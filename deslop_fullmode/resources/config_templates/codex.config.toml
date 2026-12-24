@@ -1,0 +1,10 @@
+# Add to ~/.codex/config.toml (user) or .codex/config.toml (project).
+[mcp_servers.deslopper]
+command = "python3"
+args = ["-m", "deslopper_mcp"]
+startup_timeout_sec = 20
+tool_timeout_sec = 600
+
+[mcp_servers.deslopper.env]
+PYTHONPATH = "<ABSOLUTE_PATH_TO_THIS_DIRECTORY>/src"
+DESLOPPER_BACKEND = "deslopper_mcp.fullmode_adapter"

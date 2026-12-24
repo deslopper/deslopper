@@ -1,0 +1,111 @@
+{
+  "run_ts": "not recorded in the public release",
+  "host": "not recorded in the public release",
+  "cache": "not recorded in the public release",
+  "sets": {
+    "techonly_vs_published": {
+      "machine_corpora": [
+        "machine_tech"
+      ],
+      "human_corpora": [
+        "human_papers"
+      ],
+      "machine_tokens": 719481,
+      "human_tokens": 326659,
+      "machine_documents": 2686,
+      "human_documents": 225,
+      "list_size": 2177,
+      "min_count": 20,
+      "min_docs": 5,
+      "top15": [
+        "checklist",
+        "prm",
+        "participant",
+        "particle",
+        "bit",
+        "margin",
+        "definition",
+        "padding",
+        "model",
+        "morel",
+        "rashomon",
+        "chapter",
+        "nope",
+        "orm"
+      ],
+      "validation_targets": {
+        "substrate": {
+          "present_after_filters": false,
+          "count_machine": 1,
+          "docs_machine": 1
+        },
+        "consequential": {
+          "term": "consequential",
+          "uses_per_using_doc_machine": 1.0,
+          "uses_per_using_doc_human": 1.25,
+          "repetition_ratio": 0.8,
+          "count_machine": 32,
+          "docs_machine": 32,
+          "docs_machine_pct": 1.191,
+          "count_human": 5,
+          "docs_human": 4,
+          "rate_per_million_machine": 44.48,
+          "rate_per_million_human": 15.31,
+          "rank_repetition": 2028
+        }
+      }
+    },
+    "techonly_vs_paired": {
+      "machine_corpora": [
+        "machine_tech"
+      ],
+      "human_corpora": [
+        "human_paired"
+      ],
+      "machine_tokens": 719481,
+      "human_tokens": 53463,
+      "machine_documents": 2686,
+      "human_documents": 504,
+      "list_size": 2177,
+      "min_count": 20,
+      "min_docs": 5,
+      "top15": [
+        "checklist",
+        "prm",
+        "participant",
+        "particle",
+        "bit",
+        "margin",
+        "definition",
+        "padding",
+        "model",
+        "morel",
+        "rashomon",
+        "chapter",
+        "nope",
+        "orm"
+      ],
+      "validation_targets": {
+        "substrate": {
+          "present_after_filters": false,
+          "count_machine": 1,
+          "docs_machine": 1
+        },
+        "consequential": {
+          "term": "consequential",
+          "uses_per_using_doc_machine": 1.0,
+          "uses_per_using_doc_human": 1.0,
+          "repetition_ratio": 1.0,
+          "count_machine": 32,
+          "docs_machine": 32,
+          "docs_machine_pct": 1.191,
+          "count_human": 2,
+          "docs_human": 2,
+          "rate_per_million_machine": 44.48,
+          "rate_per_million_human": 37.41,
+          "rank_repetition": 2028
+        }
+      }
+    }
+  }
+}

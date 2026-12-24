@@ -1,0 +1,107 @@
+# Deslopper
+
+Deslopper analyzes complete documents and revises them through coarse-to-fine revision. It runs five ordered passes from argument structure, grounded clarification, and discourse flow down to sentence construction and word choice while checking scientific commitments against the source.
+
+## Install
+
+Deslopper requires Python 3.11 or 3.12. The Python package is platform independent. Automated checks cover Linux, macOS, and Windows. Large language-analysis dependencies may have platform-specific upstream availability.
+
+```text
+git clone https://github.com/deslopper/deslopper.git
+cd deslopper
+python -m pip install ".[analysis,hub]"
+```
+
+Install optional local scoring models with:
+
+```text
+python -m pip install ".[detectors]"
+```
+
+A GPU is optional. CPU execution is supported.
+
+## First setup
+
+Choose which writing Deslopper should use as its reference.
+
+```text
+deslopper setup --reference-mode academic_ml
+```
+
+To keep a private user corpus alongside the academic ML reference:
+
+```text
+deslopper setup --reference-mode combined   --user-corpus reference-papers   --user-reference .deslopper/user.sqlite   --user-calibration .deslopper/user-calibration.json
+```
+
+The three reference modes are:
+
+* `academic_ml`: use the published academic ML calibration and pre-2023 examples.
+* `user`: calibrate the score and retrieve examples from the user's documents.
+* `combined`: report both references and average their six category scores.
+
+User documents remain on the user's machine.
+
+## Revise a complete document
+
+```text
+deslopper rewrite paper.txt   --provider PROVIDER   --model MODEL   --reference-corpus pre2023.jsonl   --work-dir deslopper-run   --output revised-paper.txt   --report revised-paper.json
+```
+
+The editor analyzes the complete document once, revises sections in order, and retains the complete current document as context. Each section passes through argument structure, grounded clarification, discourse flow, sentence construction, and word choice. Rerunning with the same work directory resumes completed passes.
+
+The run directory contains source sections, findings, retrieved human examples, each pass, final sections, progress records, model-call accounting, `report.json`, and `report.md`.
+
+## Local analysis
+
+```text
+deslopper analyze paragraph.txt analysis.json --paper paper.txt --original paragraph.txt
+deslopper score paragraph.txt score.json
+deslopper retrieve "comparison of prediction error" --role comparison --out examples.json
+deslopper usage "training sample"
+```
+
+The slop index uses 162 linguistic features in six categories: word choice, syntax and clause structure, discourse and paragraphs, punctuation and formatting, rhythm and readability, and discourse trees.
+
+## Optional local models
+
+The optional package contains seven Deslopper model families: Scalar, CORAL, MLL, Expanded, Ranker, Soft CRF, and Staged. They estimate Pangram-like passage or span outputs locally. They do not choose the revision and do not establish authorship.
+
+SlopTotal is not redistributed. Its original repository may be used separately.
+
+## Reference corpus
+
+The public reference corpus contains 9,429 paragraphs from 268 papers whose recorded licenses are CC BY 4.0 or CC0. It includes paper-level attribution and source links.
+
+This exact 9,429-paragraph database was created for public reference retrieval and installation tests. It did not train the seven local models and was not an evaluation dataset. The research editor retrieved examples from the larger pre-2023 source collection from which this redistributable subset was drawn.
+
+The Archiewood claudeisms collection is linked but not redistributed:
+https://github.com/archiewood/claudeisms
+
+## Public evaluation
+
+The seven local models are reported on two public academic ML datasets scored by Pangram 4.1:
+
+* 24 paragraphs from pre-2023 ML papers, all labeled Human.
+* 24 paragraphs from reviewer-flagged ICLR 2027 submissions, with 22 AI, 1 Mixed, and 1 Human.
+
+## Privacy
+
+Deslopper sends no telemetry. Reference indexes, findings, scores, and saved revisions remain local. A hosted model provider receives the document and evidence sent through that provider's API. Review the provider's terms before processing confidential text.
+
+Project support uses GitHub Issues:
+https://github.com/deslopper/deslopper/issues
+
+## Authors
+
+* Siva Rajesh Kasa, lead author
+* Santhosh Kasa
+* Owais Makroo
+
+## Citation
+
+[Cite Deslopper in BibTeX](CITATION.bib).
+
+## Licenses
+
+The code and seven Deslopper model families use Apache License 2.0. Original documentation and public corpus-level data use CC BY 4.0. CC0 material remains CC0. Third-party files retain their own licenses. See `NOTICE` and `DATA_LICENSE.md`.

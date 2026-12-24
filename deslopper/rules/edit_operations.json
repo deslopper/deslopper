@@ -1,0 +1,137 @@
+{
+  "schema_version": "edit-operations-v2",
+  "created_utc": "2026-11-27T17:09:04Z",
+  "purpose": "Explicit edit operation types. Every proposed edit at every level of the suite names one of these. The operation decides which unit is compared, the length allowance, how deleted content is checked, and whether the author must confirm.",
+  "levels": [
+    "sentence",
+    "paragraph",
+    "document"
+  ],
+  "operations": {
+    "replace_span": {
+      "level": "sentence",
+      "length_allowance": 1.4,
+      "comparison": "counts",
+      "function_word_check": true,
+      "author_confirmation": false,
+      "description": "Replace a word or phrase inside one sentence."
+    },
+    "delete_span": {
+      "level": "sentence",
+      "length_allowance": 1.0,
+      "comparison": "counts",
+      "function_word_check": true,
+      "author_confirmation": false,
+      "description": "Delete filler words or a phrase inside one sentence."
+    },
+    "split_sentence": {
+      "level": "sentence",
+      "length_allowance": 1.3,
+      "comparison": "counts",
+      "function_word_check": false,
+      "author_confirmation": false,
+      "description": "Split one sentence into two or more sentences."
+    },
+    "unpack_noun_phrase": {
+      "level": "sentence",
+      "length_allowance": 2.1,
+      "comparison": "counts",
+      "function_word_check": false,
+      "author_confirmation": false,
+      "description": "Rewrite a stacked noun phrase as a clause; information-density expansion."
+    },
+    "name_referent": {
+      "level": "sentence",
+      "length_allowance": 1.4,
+      "comparison": "counts",
+      "function_word_check": true,
+      "author_confirmation": false,
+      "description": "Replace a vague 'this' or 'it' with the named referent."
+    },
+    "delete_sentence": {
+      "level": "paragraph",
+      "comparison": "claim_set",
+      "function_word_check": false,
+      "author_confirmation": false,
+      "description": "Delete a sentence whose content is stated elsewhere in the paragraph."
+    },
+    "merge_sentences": {
+      "level": "paragraph",
+      "length_allowance": 1.2,
+      "comparison": "counts",
+      "function_word_check": false,
+      "author_confirmation": false,
+      "description": "Merge adjacent sentences into one."
+    },
+    "reorder_sentences": {
+      "level": "paragraph",
+      "length_allowance": 1.05,
+      "comparison": "counts",
+      "function_word_check": false,
+      "author_confirmation": true,
+      "description": "Change sentence order within a paragraph."
+    },
+    "add_relation": {
+      "level": "paragraph",
+      "length_allowance": 1.8,
+      "comparison": "counts_allow_added_relation",
+      "function_word_check": false,
+      "author_confirmation": true,
+      "description": "Make an implicit causal, conditional or contrastive relation explicit."
+    },
+    "delete_paragraph": {
+      "level": "document",
+      "comparison": "claim_set",
+      "function_word_check": false,
+      "author_confirmation": true,
+      "description": "Delete a paragraph whose content is stated elsewhere in the document."
+    },
+    "merge_paragraphs": {
+      "level": "document",
+      "length_allowance": 1.2,
+      "comparison": "counts",
+      "function_word_check": false,
+      "author_confirmation": false,
+      "description": "Merge adjacent paragraphs."
+    },
+    "move_to_section": {
+      "level": "document",
+      "length_allowance": 1.05,
+      "comparison": "counts",
+      "function_word_check": false,
+      "author_confirmation": true,
+      "description": "Move content to another section."
+    },
+    "rewrite_paragraph": {
+      "level": "paragraph",
+      "comparison": "counts",
+      "comparison_unit": "whole_paragraph",
+      "function_word_check": false,
+      "author_confirmation": true,
+      "description": "Rewrite a whole paragraph for style, clarity or structure while keeping its complete information set. Never send a whole paragraph through replace_span."
+    },
+    "compress_paragraph": {
+      "level": "paragraph",
+      "length_allowance": 1.0,
+      "comparison": "counts",
+      "comparison_unit": "whole_paragraph",
+      "function_word_check": false,
+      "author_confirmation": true,
+      "must_shorten": true,
+      "description": "Shorten a whole paragraph while keeping every claim, qualifier, relation, name, number and protected span. Distinct from delete_sentence, which removes one known duplicate sentence."
+    }
+  },
+  "add_relation_allowed_categories": [
+    "causality",
+    "condition"
+  ],
+  "supersedes": "edit-operations-v1, carried unchanged in the v6 portable-fixtures tree; the twelve v1 operations are byte-for-byte identical in meaning and order",
+  "paragraph_operation_basis": {
+    "comparison_unit": "Comparison unit: The whole source paragraph is compared with the whole candidate paragraph. Expression-class counts, relation and direction swaps, names, numbers, protected spans and near spelling are counted over the paragraph, so sentence order, splits and merges inside it do not by themselves fail.",
+    "function_words": "Function words are not checked, as for split_sentence, merge_sentences and reorder_sentences in edit-operations-v1, because paragraph restructuring legitimately changes prepositions. Negation, modality, condition, causality, agency, commitment and logical sign are separate count categories and stay checked.",
+    "length": "Length is reported but does not veto rewrite_paragraph. Grounded explanation, definition recovery, antecedent naming and clause unpacking may require expansion. Every added proposition must be supported by the complete paper. compress_paragraph still may not grow because shortening is that operation's explicit purpose.",
+    "must_shorten": "A compress_paragraph candidate that is not shorter than its source is reported as operation_fulfilled=false. This is instruction following and is kept separate from preservation, so an unchanged source is not a preservation failure.",
+    "author_confirmation": "Author confirmation is required for both. Exact checks cannot see a dropped or altered content clause that uses no listed expression, name, number or protected span (v6 policy parity: 309 of 381 outside-rule corruptions reach the author only as entailment warnings), and ParaReval (arXiv 2506.04772) reports that automatic judges struggle with correctness of paragraph revisions.",
+    "intentional_content_change": "Intentional content change: Revisions whose instruction intends to add, substitute, delete or develop content are not a preservation operation. The ParaReval loader routes them to intentional_content_change and the contract is never asked to certify them as equivalent."
+  }
+}

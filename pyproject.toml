@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deslopper"
+version = "0.4.0rc0"
+description = "Whole-document linguistic analysis and coarse-to-fine revision"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  {name = "Siva Rajesh Kasa"},
+  {name = "Santhosh Kasa"},
+  {name = "Owais Makroo"},
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Linguistic",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+]
+dependencies = ["platformdirs>=4,<5", "numpy>=2.0,<3"]
+
+[project.urls]
+Homepage = "https://deslopper.github.io/"
+Repository = "https://github.com/deslopper/deslopper"
+Issues = "https://github.com/deslopper/deslopper/issues"
+
+[project.optional-dependencies]
+analysis = [
+  "numpy>=2.0,<3", "spacy>=3.8,<4", "spacy-transformers>=1.4,<2",
+  "nltk>=3.8,<4", "wordfreq>=3.1,<4", "pyphen>=0.14,<1",
+  "networkx>=3,<4", "textstat>=0.7,<1", "scikit-learn>=1.6,<2",
+  "stanza>=1.10,<2", "benepar>=0.2,<1", "fastcoref>=2.1,<3",
+  "isanlp-rst>=3.2,<4", "pypdf>=5,<7",
+]
+hub = ["huggingface-hub>=0.26,<2"]
+detectors = ["torch>=2.2,<3", "transformers>=4.53,<5", "sentencepiece>=0.2,<1", "protobuf>=5,<7", "numpy>=2,<3"]
+bedrock = ["boto3>=1.34,<2"]
+anthropic = ["anthropic>=0.39,<1"]
+openai = ["openai>=1.50,<3"]
+
+[project.scripts]
+deslopper = "ih_editor.unified_cli:main"
+deslop = "ih_editor.unified_cli:main"
+deslop-mcp = "deslopper_mcp.server:main"
+deslop-integrate = "deslop_fullmode.integration_install:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["deslopper*", "deslop_fullmode*", "ih_editor*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+ih_editor = ["skill/*.md", "asset-lock.json", "data/*.json", "data/*.csv"]
+deslopper = [
+  "rules/*.json", "prompt/*.md", "data/*.csv", "data/*.json", "data/*.txt",
+  "data/word_lists/*", "data/word_lists/lexicon/*/*",
+  "data/word_lists/lexicon/*.json", "data/word_lists/lexicon/*.csv",
+  "data/era_lexicon/*.json", "data/artifacts/*.json",
+]
+deslop_fullmode = ["resources/config_templates/*", "resources/skills/deslopper/*"]

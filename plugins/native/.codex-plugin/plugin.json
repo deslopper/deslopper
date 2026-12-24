@@ -1,0 +1,17 @@
+{
+  "name": "deslopper",
+  "description": "Analyze and revise complete documents through coarse-to-fine revision.",
+  "version": "0.4.0-rc.0",
+  "author": {
+    "name": "Siva Rajesh Kasa, Santhosh Kasa, and Owais Makroo"
+  },
+  "homepage": "https://deslopper.github.io/",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Deslopper",
+    "shortDescription": "Analyze and edit academic ML prose",
+    "category": "Productivity"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/deslopper/deslopper"
+}

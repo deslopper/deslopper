@@ -1,0 +1,75 @@
+{
+  "run_ts": "not recorded in the public release",
+  "host": "not recorded in the public release",
+  "script": "public artifact builder",
+  "method": "log-odds ratio with informative Dirichlet prior (Monroe, Colaresi and Quinn 2008), z-scored; prior alpha_w = pooled count of the term across the two compared corpora, a0 = pooled total tokens; positive z = machine-distinctive",
+  "lemmatization": "spaCy en_core_web_sm 3.8.x, tagger + attribute_ruler + lemmatizer, parser and NER excluded",
+  "token_rule": "alphabetic tokens of length >= 2, lowercased lemma; n-grams do not cross non-alphabetic tokens",
+  "content_filter": "primary tables exclude spaCy English stop words and lemmas shorter than 3 characters; unfiltered top 200 also written",
+  "markup_stripped": "fenced and inline code, display and inline math, LaTeX commands, URLs, filesystem paths, numeric citation brackets, HTML tags, table rows, markdown list and heading markers, emphasis markers",
+  "document_threshold": 5,
+  "document_threshold_note": "a term must appear in at least this many distinct documents on the side it is claimed to be distinctive of; for human sides with fewer than 20 documents the threshold falls to max(2, ceil(docs/2))",
+  "corpora": {
+    "machine_tech": {
+      "path": "not distributed",
+      "text_field": "model_text",
+      "side": "machine",
+      "note": "model-generated explanations of research paper passages",
+      "document_key": [
+        "record_id"
+      ],
+      "filter": null,
+      "dedupe_field": null,
+      "tokens": 719481,
+      "documents": 2686
+    },
+    "human_paired": {
+      "path": "not distributed",
+      "text_field": "human_source_text",
+      "side": "human",
+      "note": "source paper passages the models were asked about, deduplicated",
+      "document_key": [
+        "human_source_sha256"
+      ],
+      "filter": null,
+      "dedupe_field": "human_source_sha256",
+      "tokens": 53463,
+      "documents": 504
+    }
+  },
+  "comparisons": {
+    "c_paired": {
+      "label": "model generations vs the same source passages they describe (paired)",
+      "machine_corpora": [
+        "machine_tech"
+      ],
+      "human_corpora": [
+        "human_paired"
+      ],
+      "machine_tokens": 719481,
+      "human_tokens": 53463,
+      "machine_documents": 2686,
+      "human_documents": 504,
+      "min_docs_machine": 5,
+      "min_docs_human": 5
+    }
+  },
+  "table_sizes": {
+    "c_paired/unigrams": {
+      "terms_passing_machine_document_rule": 3688,
+      "terms_passing_human_document_rule": 1107,
+      "csv_row_cap": 3000
+    },
+    "c_paired/bigrams": {
+      "terms_passing_machine_document_rule": 16566,
+      "terms_passing_human_document_rule": 709,
+      "csv_row_cap": 3000
+    },
+    "c_paired/trigrams": {
+      "terms_passing_machine_document_rule": 9589,
+      "terms_passing_human_document_rule": 109,
+      "csv_row_cap": 3000
+    }
+  },
+  "parse_stats_file": "not distributed"
+}

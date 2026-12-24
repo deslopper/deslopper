@@ -1,0 +1,15 @@
+Deslopper
+Copyright 2026 Siva Rajesh Kasa, Santhosh Kasa, and Owais Makroo
+
+Deslopper includes or interoperates with third-party software and data under their own licenses.
+The release documentation and asset manifests identify each source, revision, and license.
+
+Bundled prose-list sources:
+* louisabraham/load-bearing, MIT License
+* wespomeroyny/claudisms, CC0 1.0
+
+The Archiewood claudeisms collection is not redistributed. Its public source is:
+https://github.com/archiewood/claudeisms
+
+Project support and bug reports:
+https://github.com/deslopper/deslopper/issues

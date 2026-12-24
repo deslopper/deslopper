@@ -1,0 +1,10 @@
+include LICENSE NOTICE README.md RUNBOOK.md DATA_LICENSE.md CITATION.cff
+recursive-include plugins *.json *.md
+recursive-include tests *.py
+prune release-assets
+prune release
+prune build
+prune dist
+prune failed-build-*
+prune superseded-build-*
+global-exclude __pycache__ *.py[cod]

@@ -1,0 +1,14 @@
+{
+  "name": "deslopper-tools",
+  "owner": {
+    "name": "Deslopper"
+  },
+  "plugins": [
+    {
+      "name": "deslopper",
+      "source": "./",
+      "description": "Analyze and edit academic ML prose with the IH editor and local reference papers."
+    }
+  ],
+  "description": "Whole-document linguistic analysis and coarse-to-fine revision."
+}

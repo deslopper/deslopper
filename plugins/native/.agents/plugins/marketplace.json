@@ -1,0 +1,17 @@
+{
+  "name": "deslopper-tools",
+  "plugins": [
+    {
+      "name": "deslopper",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ],
+  "description": "Whole-document linguistic analysis and coarse-to-fine revision."
+}

@@ -1,0 +1,252 @@
+{
+  "run_ts": "not recorded in the public release",
+  "host": "not recorded in the public release",
+  "base_script": "public artifact builder",
+  "cache": "not recorded in the public release",
+  "method": "same log-odds with informative Dirichlet prior as the primary run (prior alpha_w = pooled count, a0 = pooled total); this run adds genre-matched comparisons and two additional rankings, by raw log-odds effect size and by the gap in the share of documents using the term, both restricted to terms with at least 30 machine occurrences and 5 machine documents",
+  "comparisons": {
+    "c_paired": {
+      "label": "model generations vs the same source passages they describe (paired)",
+      "machine_corpora": [
+        "machine_tech"
+      ],
+      "human_corpora": [
+        "human_paired"
+      ],
+      "machine_tokens": 719481,
+      "human_tokens": 53463,
+      "machine_documents": 2686,
+      "human_documents": 504,
+      "min_docs_machine": 5,
+      "min_docs_human": 5,
+      "primary_z_list_size": 3688,
+      "count_floored_list_size": 1816,
+      "validation_targets": {
+        "substrate": {
+          "present": false,
+          "count_machine": 1
+        },
+        "consequential": {
+          "present": true,
+          "count_machine": 32,
+          "count_human": 2,
+          "rate_per_million_machine": 44.48,
+          "rate_per_million_human": 37.41,
+          "docs_machine": 32,
+          "docs_human": 2,
+          "docs_machine_of": 2686,
+          "docs_human_of": 504,
+          "z_logodds": 0.073,
+          "logodds_delta": 0.0151,
+          "rank_primary_z": 1974,
+          "primary_z_list_size": 3688,
+          "rank_within_adj_adv": 690,
+          "adj_adv_list_size": 1207,
+          "rank_primary_z_recomputed_by_position": 1974,
+          "rank_effect_size": 940,
+          "rank_doc_spread": 1416,
+          "count_floored_list_size": 1816,
+          "cleared_min_count_30": true
+        }
+      },
+      "top10_primary_z": [
+        "passage",
+        "author",
+        "claim",
+        "actually",
+        "matter",
+        "reader",
+        "definition",
+        "conclusion",
+        "evidence",
+        "paper"
+      ],
+      "top10_effect_size": [
+        "throw",
+        "reconstructed",
+        "situate",
+        "flag",
+        "invoke",
+        "deserve",
+        "tractability",
+        "tutorial",
+        "bop",
+        "limitations"
+      ],
+      "top10_doc_spread": [
+        "passage",
+        "author",
+        "claim",
+        "actually",
+        "use",
+        "mean",
+        "datum",
+        "describe",
+        "matter",
+        "specific"
+      ]
+    },
+    "e_techonly_vs_published": {
+      "label": "model-written paper prose vs published third-party paper prose",
+      "machine_corpora": [
+        "machine_tech"
+      ],
+      "human_corpora": [
+        "human_papers"
+      ],
+      "machine_tokens": 719481,
+      "human_tokens": 326659,
+      "machine_documents": 2686,
+      "human_documents": 225,
+      "min_docs_machine": 5,
+      "min_docs_human": 5,
+      "primary_z_list_size": 3688,
+      "count_floored_list_size": 1816,
+      "validation_targets": {
+        "substrate": {
+          "present": false,
+          "count_machine": 1
+        },
+        "consequential": {
+          "present": true,
+          "count_machine": 32,
+          "count_human": 5,
+          "rate_per_million_machine": 44.48,
+          "rate_per_million_human": 15.31,
+          "docs_machine": 32,
+          "docs_human": 4,
+          "docs_machine_of": 2686,
+          "docs_human_of": 225,
+          "z_logodds": 1.251,
+          "logodds_delta": 0.2448,
+          "rank_primary_z": 855,
+          "primary_z_list_size": 3688,
+          "rank_within_adj_adv": 270,
+          "adj_adv_list_size": 1207,
+          "rank_primary_z_recomputed_by_position": 855,
+          "rank_effect_size": 385,
+          "rank_doc_spread": 312,
+          "count_floored_list_size": 1816,
+          "cleared_min_count_30": true
+        }
+      },
+      "top10_primary_z": [
+        "passage",
+        "author",
+        "claim",
+        "actually",
+        "matter",
+        "reader",
+        "definition",
+        "evidence",
+        "margin",
+        "describe"
+      ],
+      "top10_effect_size": [
+        "strongest",
+        "presumably",
+        "throw",
+        "situate",
+        "supports",
+        "definitional",
+        "whichever",
+        "retry",
+        "pedagogical",
+        "locus"
+      ],
+      "top10_doc_spread": [
+        "passage",
+        "author",
+        "actually",
+        "claim",
+        "matter",
+        "reader",
+        "explanation",
+        "presumably",
+        "strongest",
+        "framing"
+      ]
+    },
+    "f_techonly_vs_small_reference": {
+      "label": "model-written paper prose vs a small set of published reference papers",
+      "machine_corpora": [
+        "machine_tech"
+      ],
+      "human_corpora": [
+        "human_small_reference"
+      ],
+      "machine_tokens": 719481,
+      "human_tokens": 14298,
+      "machine_documents": 2686,
+      "human_documents": 6,
+      "min_docs_machine": 5,
+      "min_docs_human": 3,
+      "primary_z_list_size": 3688,
+      "count_floored_list_size": 1816,
+      "validation_targets": {
+        "substrate": {
+          "present": false,
+          "count_machine": 1
+        },
+        "consequential": {
+          "present": true,
+          "count_machine": 32,
+          "count_human": 0,
+          "rate_per_million_machine": 44.48,
+          "rate_per_million_human": 0.0,
+          "docs_machine": 32,
+          "docs_human": 0,
+          "docs_machine_of": 2686,
+          "docs_human_of": 6,
+          "z_logodds": 0.134,
+          "logodds_delta": 0.0291,
+          "rank_primary_z": 1095,
+          "primary_z_list_size": 3688,
+          "rank_within_adj_adv": 310,
+          "adj_adv_list_size": 1207,
+          "rank_primary_z_recomputed_by_position": 1095,
+          "rank_effect_size": 748,
+          "rank_doc_spread": 747,
+          "count_floored_list_size": 1816,
+          "cleared_min_count_30": true
+        }
+      },
+      "top10_primary_z": [
+        "passage",
+        "author",
+        "claim",
+        "policy",
+        "uncertainty",
+        "candidate",
+        "estimate",
+        "actually",
+        "definition",
+        "margin"
+      ],
+      "top10_effect_size": [
+        "appropriately",
+        "theorem",
+        "throw",
+        "similarity",
+        "reconstructed",
+        "extra",
+        "diverge",
+        "versus",
+        "aggregate",
+        "ambiguous"
+      ],
+      "top10_doc_spread": [
+        "actually",
+        "matter",
+        "evidence",
+        "reader",
+        "build",
+        "conclusion",
+        "essentially",
+        "limitation",
+        "outcome",
+        "explanation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+---
+license: cc-by-4.0
+language:
+  - en
+pretty_name: Deslopper public reference corpus
+---
+
+# Deslopper public reference corpus
+
+The corpus contains 9,429 paragraphs from 268 pre-2023 academic papers. The recorded paper licenses are CC BY 4.0 or CC0. The distribution includes paper titles, authors, source URLs, and license URLs.
+
+## Purpose
+
+The corpus supplies human academic examples for Deslopper retrieval, phrase counts, and user-facing installation tests. It helps the editor find complete human-written paragraphs that perform the same role as the section being revised.
+
+This exact public database did not train the seven local models and was not an evaluation dataset. It is a redistributable subset of the larger pre-2023 collection used during editor development.
+
+## Files
+
+* `corpus/reference.sqlite`: paragraph index and full-text search table.
+* `corpus/attribution.csv`: paper-level title, author, source, and license data.
+* `corpus/NOTICE.md`: extraction and attribution notes.
+* `corpus/manifest.json`: file sizes and SHA256 digests.
+
+The evidence directory contains reference counts and word lists. The third-party list licenses are in the dataset repository’s licenses directory.
+
+CC0 papers retain CC0. Other included paper text remains under CC BY 4.0.
+
+## Authors
+
+Siva Rajesh Kasa, Santhosh Kasa, and Owais Makroo.
+
+## Citation
+
+[Cite Deslopper in BibTeX](../../CITATION.bib).

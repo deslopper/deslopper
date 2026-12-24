@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "deslopper": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "deslopper_mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "<ABSOLUTE_PATH_TO_THIS_DIRECTORY>/src",
+        "DESLOPPER_BACKEND": "deslopper_mcp.fullmode_adapter"
+      },
+      "timeoutSeconds": 600
+    }
+  }
+}

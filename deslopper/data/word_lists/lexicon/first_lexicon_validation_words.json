@@ -1,0 +1,39 @@
+{
+  "c_paired": {
+    "substrate": {
+      "in_content_filtered_list": false,
+      "content_rank": null,
+      "content_list_size": 3688,
+      "unfiltered_rank": null,
+      "unfiltered_list_size": 3944,
+      "raw_z": null,
+      "count_machine": 1,
+      "count_human": 0,
+      "rate_per_million_machine": 1.39,
+      "rate_per_million_human": 0.0,
+      "docs_machine": 1,
+      "docs_human": 0,
+      "docs_machine_total": 2686,
+      "docs_human_total": 504,
+      "passed_doc_threshold": false
+    },
+    "consequential": {
+      "in_content_filtered_list": true,
+      "content_rank": 1970,
+      "content_list_size": 3688,
+      "unfiltered_rank": 2108,
+      "unfiltered_list_size": 3944,
+      "raw_z": 0.073,
+      "count_machine": 32,
+      "count_human": 2,
+      "rate_per_million_machine": 44.477,
+      "rate_per_million_human": 37.409,
+      "docs_machine": 32,
+      "docs_human": 2,
+      "docs_machine_total": 2686,
+      "docs_human_total": 504,
+      "passed_doc_threshold": true,
+      "percentile_from_top": 53.416
+    }
+  }
+}

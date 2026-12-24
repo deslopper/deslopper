@@ -1,0 +1,1238 @@
+{
+  "schema_version": "preservation-rules-v1+v5",
+  "created_utc": "2026-11-27T12:10Z (v5 successor of v4 rules; v4 file unchanged)",
+  "purpose": "Single shared definition of the substantive-preservation contract. The full program, the portable scanner and the standalone-prompt contract section are all derived from this file. Do not copy these lists into other files by hand.",
+  "matching": "Text is lowercased and contractions are expanded (n't to not, cannot to can not, won't to will not). Expressions are matched on word tokens, longest expression first, so 'no more than' counts once as AT_MOST and not as negation.",
+  "count_categories": {
+    "negation": {
+      "description": "Words that negate a claim.",
+      "classes": {
+        "NEG": [
+          "not",
+          "no",
+          "never",
+          "none",
+          "nothing",
+          "nobody",
+          "neither",
+          "nor",
+          "without",
+          "nowhere"
+        ]
+      }
+    },
+    "modality_qualification": {
+      "description": "Possibility, necessity, hedges, evidential strength, approximation and frequency.",
+      "classes": {
+        "CAN": [
+          "can",
+          "is able to",
+          "are able to",
+          "was able to",
+          "were able to",
+          "be able to",
+          "able to",
+          "capable of"
+        ],
+        "MAY": [
+          "may",
+          "might",
+          "could",
+          "possibly",
+          "perhaps",
+          "potentially",
+          "conceivably"
+        ],
+        "MUST": [
+          "must",
+          "has to",
+          "have to",
+          "had to",
+          "need to",
+          "needs to",
+          "necessarily",
+          "required to"
+        ],
+        "SHOULD": [
+          "should",
+          "ought to"
+        ],
+        "LIKELY": [
+          "likely",
+          "probably",
+          "plausibly"
+        ],
+        "UNLIKELY": [
+          "unlikely",
+          "improbable"
+        ],
+        "APPEAR": [
+          "appears",
+          "appear",
+          "appeared",
+          "seems",
+          "seem",
+          "seemed",
+          "apparently"
+        ],
+        "SUGGEST": [
+          "suggests",
+          "suggest",
+          "suggested",
+          "indicates",
+          "indicate",
+          "indicated",
+          "hints"
+        ],
+        "SHOW": [
+          "shows",
+          "show",
+          "showed",
+          "shown",
+          "demonstrates",
+          "demonstrate",
+          "demonstrated",
+          "reveals",
+          "reveal",
+          "revealed"
+        ],
+        "PROVE": [
+          "proves",
+          "prove",
+          "proved",
+          "proven",
+          "establishes",
+          "establish",
+          "confirms",
+          "confirm",
+          "confirmed",
+          "guarantees",
+          "guarantee",
+          "guaranteed"
+        ],
+        "APPROX": [
+          "approximately",
+          "about",
+          "roughly",
+          "around",
+          "circa"
+        ],
+        "NEARLY": [
+          "nearly",
+          "almost"
+        ],
+        "ALWAYS": [
+          "always",
+          "invariably"
+        ],
+        "USUALLY": [
+          "usually",
+          "typically",
+          "generally",
+          "often",
+          "frequently",
+          "commonly",
+          "mostly",
+          "largely",
+          "mainly",
+          "primarily",
+          "tends to",
+          "tend to"
+        ],
+        "SOMETIMES": [
+          "sometimes",
+          "occasionally"
+        ],
+        "RARELY": [
+          "rarely",
+          "seldom"
+        ],
+        "SIGNIF": [
+          "significant",
+          "significantly"
+        ],
+        "SUBSTANTIAL": [
+          "substantial",
+          "substantially",
+          "considerable",
+          "considerably",
+          "markedly",
+          "dramatically"
+        ],
+        "SLIGHT": [
+          "slightly",
+          "marginally",
+          "modestly",
+          "somewhat"
+        ],
+        "CERTAIN": [
+          "clearly",
+          "certainly",
+          "undoubtedly",
+          "definitely",
+          "obviously",
+          "surely"
+        ],
+        "SUPPORT": [
+          "supports",
+          "support",
+          "supported",
+          "supporting"
+        ],
+        "CONSISTENT": [
+          "is consistent with",
+          "are consistent with",
+          "consistent with",
+          "in line with",
+          "compatible with"
+        ],
+        "DEGREE": [
+          "explicitly",
+          "implicitly",
+          "directly",
+          "indirectly",
+          "fully",
+          "partially",
+          "partly",
+          "entirely",
+          "completely",
+          "strictly"
+        ]
+      }
+    },
+    "condition": {
+      "description": "Conditions, exceptions and temporal bounds on a claim.",
+      "classes": {
+        "IF": [
+          "if",
+          "provided that",
+          "assuming that",
+          "assuming",
+          "given that",
+          "in case"
+        ],
+        "ONLY_IF": [
+          "only if",
+          "if and only if",
+          "iff"
+        ],
+        "UNLESS": [
+          "unless",
+          "except when",
+          "except if"
+        ],
+        "WHEN": [
+          "when",
+          "whenever"
+        ],
+        "UNTIL": [
+          "until"
+        ],
+        "EXCEPT": [
+          "except",
+          "except for",
+          "apart from",
+          "other than",
+          "excluding"
+        ]
+      }
+    },
+    "causality": {
+      "description": "Cause, consequence, correlation, concession and contrast.",
+      "classes": {
+        "CAUSE": [
+          "because",
+          "because of",
+          "due to",
+          "due to the fact that",
+          "owing to",
+          "as a result of",
+          "on account of"
+        ],
+        "SINCE": [
+          "since"
+        ],
+        "CONSEQ": [
+          "therefore",
+          "thus",
+          "hence",
+          "consequently",
+          "as a result",
+          "accordingly"
+        ],
+        "CAUSAL_VERB": [
+          "causes",
+          "cause",
+          "caused",
+          "leads to",
+          "lead to",
+          "led to",
+          "results in",
+          "result in",
+          "resulted in",
+          "induces",
+          "induce",
+          "induced",
+          "drives",
+          "drove"
+        ],
+        "CORREL": [
+          "correlates with",
+          "correlate with",
+          "correlated with",
+          "associated with",
+          "co-occurs with"
+        ],
+        "CONCESS": [
+          "although",
+          "though",
+          "even though",
+          "despite",
+          "in spite of",
+          "nevertheless",
+          "nonetheless",
+          "whereas"
+        ],
+        "CONTRAST": [
+          "however",
+          "but",
+          "yet",
+          "instead",
+          "conversely",
+          "in contrast",
+          "on the other hand",
+          "rather than"
+        ],
+        "WHILE": [
+          "while"
+        ]
+      }
+    },
+    "agency": {
+      "description": "Who performed or claims an action.",
+      "classes": {
+        "AUTHOR": [
+          "we",
+          "our",
+          "ours",
+          "us",
+          "ourselves"
+        ],
+        "SINGULAR_AUTHOR": [
+          "i",
+          "my",
+          "me"
+        ],
+        "OTHERS": [
+          "they",
+          "their",
+          "them",
+          "theirs",
+          "prior work",
+          "previous work",
+          "earlier work",
+          "the authors"
+        ],
+        "READER": [
+          "you",
+          "your"
+        ]
+      }
+    },
+    "commitment": {
+      "description": "Promises and future or hypothetical commitments.",
+      "classes": {
+        "FUTURE": [
+          "will",
+          "shall",
+          "going to",
+          "plan to",
+          "plans to",
+          "intend to",
+          "intends to",
+          "aim to",
+          "aims to"
+        ],
+        "WOULD": [
+          "would"
+        ],
+        "PROMISE": [
+          "promise",
+          "promises",
+          "commit to",
+          "commits to"
+        ]
+      }
+    },
+    "logical_sign": {
+      "description": "Quantifiers and scope. Coordination (and, or) is handled as a swap rule below.",
+      "classes": {
+        "ALL": [
+          "all",
+          "every",
+          "each",
+          "entire"
+        ],
+        "ANY": [
+          "any"
+        ],
+        "SOME": [
+          "some",
+          "several",
+          "a few"
+        ],
+        "MOST": [
+          "most",
+          "the majority of",
+          "a majority of"
+        ],
+        "FEW": [
+          "few",
+          "fewest"
+        ],
+        "MANY": [
+          "many",
+          "numerous",
+          "a myriad of",
+          "a plethora of",
+          "a multitude of",
+          "a large number of"
+        ],
+        "ONLY": [
+          "only",
+          "solely",
+          "exclusively",
+          "merely",
+          "just"
+        ],
+        "BOTH": [
+          "both"
+        ],
+        "EITHER": [
+          "either"
+        ],
+        "AT_LEAST": [
+          "at least",
+          "no fewer than",
+          "no less than"
+        ],
+        "AT_MOST": [
+          "at most",
+          "no more than",
+          "up to"
+        ],
+        "MORE_THAN": [
+          "more than",
+          "greater than",
+          "exceeding"
+        ],
+        "LESS_THAN": [
+          "less than",
+          "fewer than"
+        ],
+        "EXACTLY": [
+          "exactly",
+          "precisely"
+        ]
+      }
+    }
+  },
+  "swap_categories": {
+    "logical_sign": {
+      "description": "A candidate fails when one side loses occurrences that the other side gains.",
+      "pairs": [
+        [
+          [
+            "and"
+          ],
+          [
+            "or"
+          ]
+        ],
+        [
+          [
+            "both"
+          ],
+          [
+            "either"
+          ]
+        ]
+      ]
+    },
+    "result_direction": {
+      "description": "Direction of a measured or claimed effect.",
+      "pairs": [
+        [
+          [
+            "increase",
+            "increases",
+            "increased",
+            "increasing"
+          ],
+          [
+            "decrease",
+            "decreases",
+            "decreased",
+            "decreasing",
+            "reduce",
+            "reduces",
+            "reduced",
+            "reducing"
+          ]
+        ],
+        [
+          [
+            "higher",
+            "highest"
+          ],
+          [
+            "lower",
+            "lowest"
+          ]
+        ],
+        [
+          [
+            "rise",
+            "rises",
+            "rose",
+            "rising"
+          ],
+          [
+            "fall",
+            "falls",
+            "fell",
+            "falling",
+            "drop",
+            "drops",
+            "dropped"
+          ]
+        ],
+        [
+          [
+            "improve",
+            "improves",
+            "improved",
+            "improving",
+            "improvement",
+            "improvements"
+          ],
+          [
+            "degrade",
+            "degrades",
+            "degraded",
+            "degrading",
+            "degradation",
+            "worsen",
+            "worsens",
+            "worsened",
+            "hurt",
+            "hurts"
+          ]
+        ],
+        [
+          [
+            "better",
+            "best"
+          ],
+          [
+            "worse",
+            "worst"
+          ]
+        ],
+        [
+          [
+            "outperform",
+            "outperforms",
+            "outperformed"
+          ],
+          [
+            "underperform",
+            "underperforms",
+            "underperformed"
+          ]
+        ],
+        [
+          [
+            "support",
+            "supports",
+            "supported"
+          ],
+          [
+            "contradict",
+            "contradicts",
+            "contradicted"
+          ]
+        ],
+        [
+          [
+            "gain",
+            "gains"
+          ],
+          [
+            "loss",
+            "losses"
+          ]
+        ],
+        [
+          [
+            "succeed",
+            "succeeds",
+            "succeeded",
+            "success"
+          ],
+          [
+            "fail",
+            "fails",
+            "failed",
+            "failure"
+          ]
+        ],
+        [
+          [
+            "positive",
+            "positively"
+          ],
+          [
+            "negative",
+            "negatively"
+          ]
+        ],
+        [
+          [
+            "above"
+          ],
+          [
+            "below"
+          ]
+        ],
+        [
+          [
+            "maximum",
+            "maximal",
+            "maximize",
+            "maximizes"
+          ],
+          [
+            "minimum",
+            "minimal",
+            "minimize",
+            "minimizes"
+          ]
+        ],
+        [
+          [
+            "largest",
+            "larger",
+            "large"
+          ],
+          [
+            "smallest",
+            "smaller",
+            "small"
+          ]
+        ],
+        [
+          [
+            "more"
+          ],
+          [
+            "less",
+            "fewer"
+          ]
+        ],
+        [
+          [
+            "before",
+            "earlier"
+          ],
+          [
+            "after",
+            "later"
+          ]
+        ],
+        [
+          [
+            "faster"
+          ],
+          [
+            "slower"
+          ]
+        ],
+        [
+          [
+            "stronger"
+          ],
+          [
+            "weaker"
+          ]
+        ],
+        [
+          [
+            "benefit",
+            "benefits",
+            "helps",
+            "help"
+          ],
+          [
+            "harm",
+            "harms"
+          ]
+        ],
+        [
+          [
+            "accept",
+            "accepts",
+            "accepted"
+          ],
+          [
+            "reject",
+            "rejects",
+            "rejected"
+          ]
+        ],
+        [
+          [
+            "enable",
+            "enables",
+            "enabled"
+          ],
+          [
+            "prevent",
+            "prevents",
+            "prevented"
+          ]
+        ],
+        [
+          [
+            "necessary"
+          ],
+          [
+            "sufficient"
+          ]
+        ],
+        [
+          [
+            "upper"
+          ],
+          [
+            "lower"
+          ]
+        ],
+        [
+          [
+            "include",
+            "includes",
+            "included",
+            "including"
+          ],
+          [
+            "exclude",
+            "excludes",
+            "excluded",
+            "excluding"
+          ]
+        ],
+        [
+          [
+            "efficient"
+          ],
+          [
+            "inefficient"
+          ]
+        ],
+        [
+          [
+            "stable"
+          ],
+          [
+            "unstable"
+          ]
+        ],
+        [
+          [
+            "consistent",
+            "consistently"
+          ],
+          [
+            "inconsistent",
+            "inconsistently"
+          ]
+        ]
+      ]
+    }
+  },
+  "function_words": [
+    "of",
+    "to",
+    "in",
+    "on",
+    "by",
+    "for",
+    "with",
+    "from",
+    "than",
+    "as",
+    "at",
+    "into",
+    "between",
+    "within",
+    "per"
+  ],
+  "spelled_numbers": {
+    "zero": "0",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+    "eleven": "11",
+    "twelve": "12",
+    "thirteen": "13",
+    "fourteen": "14",
+    "fifteen": "15",
+    "sixteen": "16",
+    "seventeen": "17",
+    "eighteen": "18",
+    "nineteen": "19",
+    "twenty": "20",
+    "hundred": "100",
+    "thousand": "1000",
+    "million": "1e6",
+    "billion": "1e9",
+    "twice": "x2",
+    "double": "x2",
+    "doubled": "x2",
+    "half": "x0.5",
+    "halved": "x0.5",
+    "triple": "x3",
+    "tripled": "x3"
+  },
+  "units": [
+    "%",
+    "percent",
+    "percentage points",
+    "pp",
+    "ms",
+    "s",
+    "sec",
+    "seconds",
+    "min",
+    "minutes",
+    "h",
+    "hours",
+    "days",
+    "kb",
+    "mb",
+    "gb",
+    "tb",
+    "k",
+    "m",
+    "b",
+    "x",
+    "times",
+    "epochs",
+    "epoch",
+    "steps",
+    "tokens",
+    "gpus",
+    "gpu",
+    "params",
+    "parameters",
+    "layers",
+    "hz",
+    "khz",
+    "mhz",
+    "ghz",
+    "nm",
+    "mm",
+    "cm",
+    "km",
+    "kg",
+    "g",
+    "mg",
+    "usd",
+    "points",
+    "dimensions",
+    "dimensional"
+  ],
+  "number_unit_normalization": {
+    "percent": "%",
+    "sec": "s",
+    "seconds": "s",
+    "minutes": "min",
+    "hours": "h",
+    "times": "x",
+    "×": "x",
+    "epoch": "epochs",
+    "gpu": "gpus",
+    "parameters": "params"
+  },
+  "protected_span_patterns": {
+    "url": "https?://[^\\s)\\]}>]+",
+    "latex_cite": "\\\\cite\\w*\\{[^}]*\\}",
+    "numeric_cite": "\\[\\d+(?:\\s*[,\\u2013-]\\s*\\d+)*\\]",
+    "author_year_cite": "\\(?[A-Z][A-Za-z'\\-]+(?: et al\\.)?,? (?:19|20)\\d\\d[a-z]?\\)?",
+    "inline_math": "\\$[^$]+\\$",
+    "code": "`[^`\\n]+`",
+    "quotation": "\"[^\"\\n]{2,200}\"|\\u201c[^\\u201d\\n]{2,200}\\u201d",
+    "cross_reference": "\\b(?:Fig(?:ure)?|Table|Section|Sec|Eq|Equation|Appendix|Algorithm|Theorem|Lemma)\\.?\\s*~?\\d+[a-z]?"
+  },
+  "names": {
+    "description": "A word is name-like if it appears capitalized after the first word of a sentence, or appears capitalized at sentence start and is not in common_capitalized_words. Name-like words are compared case-insensitively as counts.",
+    "common_capitalized_words": [
+      "the",
+      "a",
+      "an",
+      "this",
+      "these",
+      "that",
+      "those",
+      "it",
+      "its",
+      "we",
+      "our",
+      "they",
+      "their",
+      "i",
+      "in",
+      "on",
+      "at",
+      "for",
+      "to",
+      "of",
+      "by",
+      "with",
+      "from",
+      "as",
+      "and",
+      "or",
+      "but",
+      "however",
+      "moreover",
+      "furthermore",
+      "additionally",
+      "also",
+      "thus",
+      "therefore",
+      "hence",
+      "consequently",
+      "finally",
+      "first",
+      "second",
+      "third",
+      "next",
+      "then",
+      "here",
+      "there",
+      "such",
+      "each",
+      "every",
+      "all",
+      "some",
+      "most",
+      "many",
+      "few",
+      "both",
+      "while",
+      "when",
+      "if",
+      "unless",
+      "although",
+      "though",
+      "because",
+      "since",
+      "after",
+      "before",
+      "during",
+      "unlike",
+      "like",
+      "instead",
+      "rather",
+      "overall",
+      "notably",
+      "importantly",
+      "crucially",
+      "indeed",
+      "specifically",
+      "similarly",
+      "likewise",
+      "conversely",
+      "nevertheless",
+      "nonetheless",
+      "still",
+      "yet",
+      "even",
+      "only",
+      "one",
+      "two",
+      "three",
+      "another",
+      "other",
+      "what",
+      "which",
+      "who",
+      "how",
+      "why",
+      "where",
+      "given",
+      "using",
+      "based",
+      "following",
+      "despite",
+      "without",
+      "beyond",
+      "across",
+      "to",
+      "no",
+      "not",
+      "none",
+      "is",
+      "are",
+      "was",
+      "were",
+      "do",
+      "does",
+      "can",
+      "may",
+      "our",
+      "my",
+      "you",
+      "your",
+      "note",
+      "recall",
+      "consider",
+      "let",
+      "suppose",
+      "assume",
+      "table",
+      "figure",
+      "section",
+      "equation",
+      "appendix",
+      "theorem",
+      "lemma",
+      "fig",
+      "eq",
+      "sec",
+      "where",
+      "whereas",
+      "essentially",
+      "genuinely",
+      "ultimately",
+      "interestingly",
+      "surprisingly",
+      "clearly",
+      "typically",
+      "generally",
+      "often",
+      "recently",
+      "previously",
+      "currently",
+      "existing",
+      "prior",
+      "previous",
+      "recent",
+      "earlier",
+      "later",
+      "for",
+      "in addition",
+      "as such",
+      "to this end",
+      "at",
+      "under",
+      "over",
+      "with",
+      "within",
+      "between",
+      "among",
+      "through",
+      "via"
+    ],
+    "non_name_phrases": [
+      "in addition",
+      "in particular",
+      "in contrast",
+      "in summary",
+      "in short",
+      "in practice",
+      "in general",
+      "in this paper",
+      "in this work",
+      "in this section",
+      "as a result",
+      "for example",
+      "for instance",
+      "on the other hand",
+      "by contrast",
+      "taken together",
+      "to this end",
+      "as such",
+      "in turn"
+    ]
+  },
+  "spelling_variants": [
+    [
+      "ise",
+      "ize"
+    ],
+    [
+      "isation",
+      "ization"
+    ],
+    [
+      "ised",
+      "ized"
+    ],
+    [
+      "ising",
+      "izing"
+    ],
+    [
+      "our",
+      "or"
+    ],
+    [
+      "yse",
+      "yze"
+    ],
+    [
+      "lled",
+      "led"
+    ],
+    [
+      "lling",
+      "ling"
+    ],
+    [
+      "tre",
+      "ter"
+    ],
+    [
+      "ogue",
+      "og"
+    ]
+  ],
+  "near_spelling": {
+    "min_length": 5,
+    "shared_prefix": 3,
+    "max_edit_distance": 2,
+    "min_char_similarity": 0.5
+  },
+  "deletion_claim_set": {
+    "min_content_coverage": 0.75,
+    "require_protected_items_in_context": true,
+    "require_names_in_context": true,
+    "require_numbers_in_context": true
+  },
+  "content_stopwords": [
+    "the",
+    "a",
+    "an",
+    "of",
+    "to",
+    "in",
+    "on",
+    "by",
+    "for",
+    "with",
+    "from",
+    "and",
+    "or",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "being",
+    "it",
+    "its",
+    "this",
+    "that",
+    "these",
+    "those",
+    "as",
+    "at",
+    "which",
+    "who",
+    "has",
+    "have",
+    "had",
+    "do",
+    "does",
+    "did",
+    "than",
+    "then",
+    "so",
+    "such",
+    "into",
+    "over",
+    "also",
+    "there",
+    "here",
+    "their",
+    "our",
+    "we",
+    "they"
+  ],
+  "function_word_exempt_phrases": [
+    "in order to",
+    "in order for",
+    "prior to",
+    "with respect to",
+    "in terms of",
+    "as well as",
+    "a number of",
+    "the fact that",
+    "in the context of",
+    "on the basis of",
+    "by means of",
+    "with regard to",
+    "in addition to",
+    "in spite of",
+    "on account of",
+    "as a result of",
+    "due to the fact that",
+    "is able to",
+    "are able to",
+    "a large number of",
+    "a majority of",
+    "the majority of",
+    "a myriad of",
+    "a plethora of",
+    "a multitude of",
+    "serves as",
+    "serve as",
+    "served as",
+    "acts as",
+    "act as",
+    "delve into",
+    "delves into",
+    "delved into",
+    "it is worth noting that",
+    "it is important to note that",
+    "in addition",
+    "in this paper",
+    "in this work",
+    "in this section",
+    "in this study",
+    "in this article"
+  ],
+  "entailment_backend_min": 0.85,
+  "equivalent_phrase_normalizations": {
+    "in order to": "to",
+    "so as to": "to",
+    "in order for": "for"
+  },
+  "embedding_backend_min": 0.85,
+  "backend_definitions": {
+    "entailment": "bidirectional entailment: min over (source->candidate, candidate->source) of P(entailment) from cross-encoder/nli-deberta-v3-base; threshold 0.85 fixed a priori from the 2026-09 preservation gate, not tuned on this set",
+    "embedding_cosine": "cosine of sentence-transformers/all-mpnet-base-v2 embeddings; threshold 0.85 fixed a priori from the same gate"
+  },
+  "change_notes": "'rather than' added to causality CONTRAST. It states a contrast like 'instead (of)', which was already counted; without it the contract counted 'rather than' -> 'instead of' as an added contrast and did not notice a dropped 'rather than'. Also: modality_qualification gains SUPPORT (supports/support/supported/supporting) and CONSISTENT (consistent with, in line with, compatible with) as separate classes, so 'supports attributing' -> 'is consistent with attributing' (a weaker evidence claim, found by reading the era test) fails the contract. Also: modality_qualification gains DEGREE (explicitly, implicitly, directly, indirectly, fully, partially, partly, entirely, completely, strictly): reading the all-artifact round found 'neither explicitly separates' -> 'neither separates' passing the contract (a stronger claim)."
+}

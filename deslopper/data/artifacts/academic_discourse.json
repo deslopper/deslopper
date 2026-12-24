@@ -1,0 +1,107 @@
+{
+  "artifact": "academic_discourse",
+  "meta": {
+    "human_docs": 1323,
+    "contrast_docs": 149,
+    "human_units": 2644,
+    "contrast_units": 298,
+    "unit_words": 180,
+    "units_per_doc": 2,
+    "measurements": 13
+  },
+  "data": {
+    "stats": {
+      "abrupt_paragraph_transition_share": {
+        "mean": 0.2697112960161372,
+        "sd": 0.43106339685044365,
+        "effect": -0.0003163152927043108,
+        "n_human": 2644,
+        "n_contrast": 298
+      },
+      "acronym_before_definition_per100_sentences": {
+        "mean": 0.10780970824503024,
+        "sd": 1.3944868420325793,
+        "effect": -0.030520112051422778,
+        "n_human": 2644,
+        "n_contrast": 298
+      },
+      "adjacent_paragraph_overlap_mean": {
+        "mean": 0.03228854456541052,
+        "sd": 0.06736608179682042,
+        "effect": -0.2787008799011909,
+        "n_human": 928,
+        "n_contrast": 91
+      },
+      "cars_contribution_before_gap": {
+        "mean": 0.4920574886535552,
+        "sd": 0.5000314811359622,
+        "effect": -0.40019716253487503,
+        "n_human": 2644,
+        "n_contrast": 298
+      },
+      "formulaic_frame_per100_sentences": {
+        "mean": 1.4124555329860966,
+        "sd": 5.458601323982278,
+        "effect": -0.028395431987863453,
+        "n_human": 2644,
+        "n_contrast": 298
+      },
+      "inconsistent_acronym_expansion_per100_sentences": {
+        "mean": 0.07991436737066591,
+        "sd": 1.0949556594096221,
+        "effect": -0.07298411281216093,
+        "n_human": 2644,
+        "n_contrast": 298
+      },
+      "paragraph_sentence_count_cv": {
+        "mean": 0.4730809394859734,
+        "sd": 0.30924431601621527,
+        "effect": -0.49818439111973595,
+        "n_human": 928,
+        "n_contrast": 91
+      },
+      "paragraph_unity_mean": {
+        "mean": 0.057966763633545935,
+        "sd": 0.03267024224528999,
+        "effect": -0.608630517427137,
+        "n_human": 2585,
+        "n_contrast": 298
+      },
+      "paragraph_word_cv": {
+        "mean": 0.46471270053059,
+        "sd": 0.27860871299210455,
+        "effect": -0.36146510179192615,
+        "n_human": 928,
+        "n_contrast": 91
+      },
+      "paragraphs_per_100_sentences": {
+        "mean": 25.200150345785953,
+        "sd": 17.648298689168584,
+        "effect": -0.3612939754023149,
+        "n_human": 2644,
+        "n_contrast": 298
+      },
+      "repeated_sentence_template_share": {
+        "mean": 0.015090667380776376,
+        "sd": 0.0655619665559234,
+        "effect": -0.12617939646985446,
+        "n_human": 2644,
+        "n_contrast": 298
+      },
+      "sentence_length_cv": {
+        "mean": 0.420215687563041,
+        "sd": 0.19839634647444637,
+        "effect": -0.06521473128221918,
+        "n_human": 2620,
+        "n_contrast": 298
+      },
+      "single_sentence_paragraph_share": {
+        "mean": 0.08468860312657589,
+        "sd": 0.21612154610864043,
+        "effect": -0.3569207649353483,
+        "n_human": 2644,
+        "n_contrast": 298
+      }
+    }
+  }
+}

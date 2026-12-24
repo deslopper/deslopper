@@ -1,0 +1,144 @@
+{
+ "artifact": "user_corrections",
+ "meta": {
+  "created_utc": "2026-12-15T11:08:00Z",
+  "central_issue": "bundled editorial rules",
+  "policy": "newer explicit human corrections override older corpus-based allowances"
+ },
+ "data": {
+  "entries": [
+   {
+    "id": "lexical:supply-family",
+    "patterns": [
+     "\\bsuppl(?:y|ies|ied|ying)\\b"
+    ],
+    "scope": "academic",
+    "operation": "Replace the verb with the concrete relation or action expressed in this sentence; do not substitute a decorative synonym.",
+    "reason": "supply/supplies reads as model-like in the target academic register; era, TF-IDF and collocation artifacts confirm the pattern.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "lexical:purpose-design",
+    "patterns": [
+     "\\bpurpose[- ](?:built|designed)\\b"
+    ],
+    "scope": "academic",
+    "operation": "State what was created and for what use, or use an attested plain construction such as custom only when it preserves the meaning.",
+    "reason": "The phrase was absent from the verified pre-2023 comparison and repeatedly survived earlier rewrites.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "lexical:random-floor",
+    "patterns": [
+     "\\brandom floor\\b"
+    ],
+    "scope": "academic",
+    "operation": "Use the technically correct attested construction for the measured quantity, such as random baseline or chance level, after checking context.",
+    "reason": "The phrase has zero uses in the pre-2023 comparison; replace it according to context.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "lexical:matched",
+    "patterns": [
+     "\\bmatched\\b"
+    ],
+    "scope": "academic",
+    "operation": "Name the conditions that are held equal or compared rather than using matched as an unexplained label.",
+    "reason": "In this academic context `matched` is an unexplained label; name the conditions and use corpus evidence for the wording.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "lexical:validated",
+    "patterns": [
+     "\\bvalidated\\b"
+    ],
+    "scope": "academic",
+    "operation": "State the experiment or evidence and the conclusion it supports; preserve claim strength.",
+    "reason": "TF-IDF and log-odds evidence both mark validated as model-like in this academic register.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "abstract-label:one-sided",
+    "patterns": [
+     "\\bone[- ]sided(?: completion| success)?\\b"
+    ],
+    "scope": "academic",
+    "operation": "Describe the two concrete outcomes before any reusable label.",
+    "reason": "A cold reader cannot recover which instruction succeeded and which failed from the label alone.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "framing:contributions-threefold",
+    "patterns": [
+     "\\b(?:our )?contributions? (?:are|is) threefold\\b"
+    ],
+    "scope": "academic",
+    "operation": "Integrate each contribution where its scientific role is introduced instead of retaining ceremonial enumeration.",
+    "reason": "This ceremonial framing is better fixed by paragraph-level reframing than by word replacement.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "framing:together-findings",
+    "patterns": [
+     "\\bTogether,? (?:these|the) findings\\b"
+    ],
+    "scope": "academic",
+    "operation": "State the implication directly and connect it to the evidence that supports it.",
+    "reason": "Formulaic wrap-up framing repeatedly survived earlier rewrites.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "framing:essential-complement",
+    "patterns": [
+     "\\bessential complement\\b"
+    ],
+    "scope": "academic",
+    "operation": "State the additional evaluation requirement directly without an inflated importance label.",
+    "reason": "The phrase reads as model-like on direct reading.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "framing:marked-divide",
+    "patterns": [
+     "\\b(?:marked|substantial) (?:divide|separation|disparity)\\b"
+    ],
+    "scope": "academic",
+    "operation": "Name the two measured quantities and their observed difference.",
+    "reason": "Abstract contrast labels conceal the concrete result.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "lexical:factorial",
+    "patterns": [
+     "\\bfactorial\\b"
+    ],
+    "scope": "academic",
+    "operation": "Flag for user review in the target register and state the experimental design concretely if the term is not required by the source.",
+    "reason": "`factorial` is not whitelisted: in this register it is flagged for review even though older papers use `factorial design`.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   },
+   {
+    "id": "lexical:plentiful",
+    "patterns": [
+     "\\bplentiful\\b"
+    ],
+    "scope": "academic",
+    "operation": "Use the concrete quantity or availability statement supported by the paper.",
+    "reason": "`plentiful` is a clear model-like word for the empirical dictionary.",
+    "source": "bundled editorial rule",
+    "examples_required": true
+   }
+  ]
+ }
+}
