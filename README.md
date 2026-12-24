@@ -73,7 +73,7 @@ The slop index uses 162 linguistic features in six categories: word choice, synt
 
 ## Optional local models
 
-The optional package contains seven Deslopper model families: Scalar, CORAL, MLL, Expanded, Ranker, Soft CRF, and Staged. They estimate Pangram-like passage or span outputs locally. They do not choose the revision and do not establish authorship.
+The optional package contains seven Deslopper model families: Scalar, CORAL, MLL, Expanded, Ranker, Soft CRF, and Staged. They estimate Pangram-like passage or span outputs locally. They do not choose the revision and do not establish authorship. See the [model card](https://huggingface.co/Deslopper/deslopper-models) for a single-model quickstart, prediction errors on public ML papers, CPU times, and memory requirements.
 
 SlopTotal is not redistributed. Its original repository may be used separately.
 
