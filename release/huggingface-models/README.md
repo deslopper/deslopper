@@ -115,4 +115,18 @@ deslopper fetch models --repo Deslopper/deslopper-models --revision 79b85c2a5e98
 
 ## Authors, citation, and licenses
 
-Siva Rajesh Kasa (lead author), Santhosh Kasa, and Owais Makroo. The Deslopper code and detector weights use Apache 2.0. Microsoft’s base files retain their MIT license. [BibTeX](https://huggingface.co/Deslopper/deslopper-models/blob/main/CITATION.bib) · [Apache 2.0](https://huggingface.co/Deslopper/deslopper-models/blob/main/LICENSE) · [Microsoft license](https://huggingface.co/Deslopper/deslopper-models/blob/main/licenses/DeBERTa-LICENSE.txt) · [GitHub Issues](https://github.com/deslopper/deslopper/issues)
+Siva Rajesh Kasa (lead author), Santhosh Kasa, and Owais Makroo. The Deslopper code and detector weights use Apache 2.0. Microsoft’s base files retain their MIT license. [Apache 2.0](https://huggingface.co/Deslopper/deslopper-models/blob/main/LICENSE) · [Microsoft license](https://huggingface.co/Deslopper/deslopper-models/blob/main/licenses/DeBERTa-LICENSE.txt) · [GitHub Issues](https://github.com/deslopper/deslopper/issues)
+
+### Citation
+
+```bibtex
+@software{kasa2026deslopper,
+  title = {Deslopper},
+  author = {Kasa, Siva Rajesh and Kasa, Santhosh and Makroo, Owais},
+  year = {2026},
+  version = {0.4.0rc0},
+  url = {https://github.com/deslopper/deslopper}
+}
+```
+
+[Download the BibTeX file](https://huggingface.co/Deslopper/deslopper-models/resolve/main/CITATION.bib?download=true).
