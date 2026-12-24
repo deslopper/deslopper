@@ -18,7 +18,7 @@ import sys
 import traceback
 
 SERVER_NAME = "deslopper"
-SERVER_VERSION = "0.4.0rc0"
+SERVER_VERSION = "0.4.0rc1"
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 DEFAULT_BACKEND = "deslopper_mcp.fullmode_adapter"
 BACKEND_ENV = "DESLOPPER_BACKEND"

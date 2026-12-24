@@ -1,13 +1,40 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from ih_editor import config, slop_index
 from deslop_fullmode import coarse_to_fine
 from deslop_fullmode.providers import FakeProvider
+
+
+class HubDownloadTests(unittest.TestCase):
+    def test_fetch_uses_the_requested_source_and_respects_offline_settings(self):
+        from ih_editor.cli import main
+
+        cases = [
+            (["--repo", "Deslopper/deslopper-corpus"], None, None),
+            (["--repo", "Deslopper/deslopper-corpus"], "1", "1"),
+            (["--snapshot", "."], None, "1"),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            for source, initial, expected in cases:
+                with self.subTest(source=source, initial=initial), patch.dict(os.environ):
+                    os.environ.pop("TRANSFORMERS_OFFLINE", None)
+                    os.environ.pop("HF_HUB_OFFLINE", None)
+                    if initial is not None:
+                        os.environ["HF_HUB_OFFLINE"] = initial
+                    with patch("ih_editor.assets.restore") as restore:
+                        main(["--config", str(Path(directory) / "settings.json"),
+                              "--assets", directory, "fetch", "corpus", *source])
+                        restore.assert_called_once()
+                    self.assertEqual(os.environ.get("HF_HUB_OFFLINE"), expected)
+                    self.assertEqual(os.environ.get("TRANSFORMERS_OFFLINE"),
+                                     "1" if source[0] == "--snapshot" else None)
 
 
 class SlopIndexTests(unittest.TestCase):

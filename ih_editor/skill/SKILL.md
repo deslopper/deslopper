@@ -3,7 +3,7 @@ name: deslopper
 description: Analyze and revise a complete document through coarse-to-fine revision while preserving its scientific content.
 license: Apache-2.0
 metadata:
-  version: "0.4.0rc0"
+  version: "0.4.0rc1"
 ---
 
 # Deslopper

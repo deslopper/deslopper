@@ -55,7 +55,7 @@ class ReleaseContentsTests(unittest.TestCase):
                      ROOT / "plugins/native/.antigravity-plugin/plugin.json"]
         for path in manifests:
             row = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(row["version"], "0.4.0-rc.0")
+            self.assertEqual(row["version"], "0.4.0-rc.1")
             self.assertEqual(row["license"], "Apache-2.0")
             self.assertEqual(row["author"]["name"], "Siva Rajesh Kasa, Santhosh Kasa, and Owais Makroo")
             self.assertEqual(row["repository"], "https://github.com/deslopper/deslopper")

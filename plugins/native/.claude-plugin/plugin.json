@@ -1,7 +1,7 @@
 {
   "name": "deslopper",
   "description": "Analyze and revise complete documents through coarse-to-fine revision.",
-  "version": "0.4.0-rc.0",
+  "version": "0.4.0-rc.1",
   "author": {
     "name": "Siva Rajesh Kasa, Santhosh Kasa, and Owais Makroo"
   },

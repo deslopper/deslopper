@@ -9,7 +9,7 @@ authors:
     given-names: "Santhosh"
   - family-names: "Makroo"
     given-names: "Owais"
-version: "0.4.0rc0"
+version: "0.4.0rc1"
 date-released: "2026-12-24"
 url: "https://deslopper.github.io/"
 repository-code: "https://github.com/deslopper/deslopper"

@@ -136,7 +136,7 @@ def build_parser():
     choice = fetch.add_mutually_exclusive_group(required=True)
     choice.add_argument('--repo'); choice.add_argument('--snapshot', type=Path)
     fetch.add_argument('--revision')
-    parser.add_argument('--version', action='version', version='deslopper 0.4.0rc0')
+    parser.add_argument('--version', action='version', version='deslopper 0.4.0rc1')
     return parser
 
 
@@ -145,8 +145,9 @@ def main(argv=None):
     parser = build_parser(); args = parser.parse_args(argv)
     saved = config.load(args.config, required=False)
     args.assets = config.resolve_assets(saved, args.assets)
-    os.environ.setdefault('HF_HUB_OFFLINE','1')
-    os.environ.setdefault('TRANSFORMERS_OFFLINE','1')
+    if args.cmd != 'fetch' or args.repo is None:
+        os.environ.setdefault('HF_HUB_OFFLINE', '1')
+        os.environ.setdefault('TRANSFORMERS_OFFLINE', '1')
     os.environ.setdefault('CUDA_VISIBLE_DEVICES','')
     nlp_assets = args.assets / 'nlp'
     if nlp_assets.is_dir():

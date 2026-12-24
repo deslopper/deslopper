@@ -57,7 +57,7 @@ def analyze(assets,text,original,paper,index,paper_id,reference_mode='academic_m
     current_score = slop_index.score_features(
         measured['features'], measured['words'], slop_index.load_coefficients(), custom, reference_mode)
     finding_index = quantify.quantify(text,original,findings)
-    result = {'tool_version':'0.4.0rc0',
+    result = {'tool_version':'0.4.0rc1',
               'section':section,
               'artifacts_loaded':sorted(tools), 'artifact_errors':errors, 'parser_errors':dict(analyzer.engine.errors),
               'parser_backends':dict(analyzer.engine.backends),

@@ -12,10 +12,18 @@ cd deslopper
 python -m pip install ".[analysis,hub]"
 ```
 
-Install optional local scoring models with:
+Download the reference paragraphs and linguistic data from the [public corpus](https://huggingface.co/datasets/Deslopper/deslopper-corpus).
+
+```text
+deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
+deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
+```
+
+To use the [seven optional local models](https://huggingface.co/Deslopper/deslopper-models), install their Python dependencies and download the weights (18.8 GB).
 
 ```text
 python -m pip install ".[detectors]"
+deslopper fetch models --repo Deslopper/deslopper-models --revision 79b85c2a5e987d15a36beaac1d6bcef03fa53c75
 ```
 
 A GPU is optional. CPU execution is supported.

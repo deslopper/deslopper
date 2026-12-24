@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deslopper"
-version = "0.4.0rc0"
+version = "0.4.0rc1"
 description = "Whole-document linguistic analysis and coarse-to-fine revision"
 readme = "README.md"
 requires-python = ">=3.11"

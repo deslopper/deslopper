@@ -1,7 +1,7 @@
 {
   "name": "deslopper",
   "description": "Analyze and revise complete documents through coarse-to-fine revision.",
-  "version": "0.4.0-rc.0",
+  "version": "0.4.0-rc.1",
   "license": "Apache-2.0",
   "homepage": "https://deslopper.github.io/",
   "repository": "https://github.com/deslopper/deslopper",
