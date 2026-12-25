@@ -28,6 +28,7 @@ classifiers = [
 dependencies = ["platformdirs>=4,<5", "numpy>=2.0,<3"]
 
 [project.urls]
+Paper = "https://arxiv.org/abs/2612.41139"
 Homepage = "https://deslopper.github.io/"
 Repository = "https://github.com/deslopper/deslopper"
 Issues = "https://github.com/deslopper/deslopper/issues"

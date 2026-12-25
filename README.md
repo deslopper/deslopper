@@ -103,12 +103,26 @@ https://github.com/deslopper/deslopper/issues
 ## Authors
 
 * Siva Rajesh Kasa, lead author
-* Santhosh Kasa
+* Santhosh Kumar Kasa
 * Owais Makroo
 
 ## Citation
 
-[Cite Deslopper in BibTeX](CITATION.bib).
+[Deslopper, arXiv:2612.41139](https://arxiv.org/abs/2612.41139)
+
+```bibtex
+@misc{kasa2026deslopper,
+      title={Deslopper},
+      author={Siva Rajesh Kasa and Santhosh Kumar Kasa and Owais Makroo},
+      year={2026},
+      eprint={2612.41139},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.41139},
+}
+```
+
+[Download BibTeX](CITATION.bib).
 
 ## Licenses
 

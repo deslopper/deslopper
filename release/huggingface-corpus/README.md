@@ -28,8 +28,22 @@ CC0 papers retain CC0. Other included paper text remains under CC BY 4.0.
 
 ## Authors
 
-Siva Rajesh Kasa, Santhosh Kasa, and Owais Makroo.
+Siva Rajesh Kasa, Santhosh Kumar Kasa, and Owais Makroo.
 
 ## Citation
 
-[Cite Deslopper in BibTeX](../../CITATION.bib).
+[Deslopper, arXiv:2612.41139](https://arxiv.org/abs/2612.41139)
+
+```bibtex
+@misc{kasa2026deslopper,
+      title={Deslopper},
+      author={Siva Rajesh Kasa and Santhosh Kumar Kasa and Owais Makroo},
+      year={2026},
+      eprint={2612.41139},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.41139},
+}
+```
+
+[Download BibTeX](https://huggingface.co/datasets/Deslopper/deslopper-corpus/resolve/main/CITATION.bib?download=true).

@@ -1,15 +1,29 @@
 cff-version: 1.2.0
-message: "Please cite the Deslopper paper. The complete paper citation will be added when the authors provide the public PDF."
+message: "Please cite the Deslopper paper listed below."
 title: "Deslopper"
 type: software
 authors:
   - family-names: "Kasa"
     given-names: "Siva Rajesh"
   - family-names: "Kasa"
-    given-names: "Santhosh"
+    given-names: "Santhosh Kumar"
   - family-names: "Makroo"
     given-names: "Owais"
 version: "0.4.0rc1"
 date-released: "2026-12-24"
 url: "https://deslopper.github.io/"
 repository-code: "https://github.com/deslopper/deslopper"
+preferred-citation:
+  type: article
+  title: Deslopper
+  authors:
+    - family-names: Kasa
+      given-names: Siva Rajesh
+    - family-names: Kasa
+      given-names: Santhosh Kumar
+    - family-names: Makroo
+      given-names: Owais
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2612.41139
+  url: https://arxiv.org/abs/2612.41139

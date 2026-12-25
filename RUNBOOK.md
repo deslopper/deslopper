@@ -48,4 +48,4 @@ Calibration retains the published feature definitions, directions, and correlati
 7. Scan the wheel and source archive for private paths, internal domains, private chat text, credentials, and raw email addresses.
 8. Generate SHA256 manifests.
 9. Review the local release candidate before uploading to GitHub or Hugging Face.
-10. After the paper PDF is public, replace the citation placeholder in `CITATION.cff`, README, Hugging Face cards, and the project website.
+10. Use the [arXiv BibTeX for Deslopper](https://arxiv.org/bibtex/2612.41139) for the release, Hugging Face cards, and project website.
