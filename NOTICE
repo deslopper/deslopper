@@ -13,3 +13,9 @@ https://github.com/archiewood/claudeisms
 
 Project support and bug reports:
 https://github.com/deslopper/deslopper/issues
+
+Starting with 0.4.0rc2, the authors offer their own Deslopper material
+under the Deslopper Noncommercial License 1.0. Earlier Apache 2.0 and
+CC BY 4.0 grants remain valid for material released under those terms,
+including software published before this license change. The previously
+published Apache license is included in licenses/Apache-2.0.txt.

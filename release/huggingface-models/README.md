@@ -1,7 +1,9 @@
 ---
 language:
   - en
-license: apache-2.0
+license: other
+license_name: deslopper-noncommercial-1.0
+license_link: LICENSE
 base_model: microsoft/deberta-v3-base
 library_name: pytorch
 pipeline_tag: text-classification
@@ -21,7 +23,7 @@ These seven local models estimate how Pangram 4.1 scores English academic ML pro
 Use Python 3.11 or 3.12. Install the released package, then download CORAL with its shared DeBERTa files (4.1 GB).
 
 ```bash
-python -m pip install "deslopper[detectors,hub] @ https://github.com/deslopper/deslopper/releases/download/v0.4.0rc1/deslopper-0.4.0rc1-py3-none-any.whl"
+python -m pip install "deslopper[detectors,hub] @ https://github.com/deslopper/deslopper/releases/download/v0.4.0rc2/deslopper-0.4.0rc2-py3-none-any.whl"
 ```
 
 ```python
@@ -85,7 +87,7 @@ Staged marked each pre-2023 paragraph as a single Human span. Its estimated Huma
 
 ## Architecture and input length
 
-Each checkpoint uses Microsoft DeBERTa-v3-base with 12 Transformer layers and a hidden size of 768. The encoder and output head together have about **184 million parameters per checkpoint**. Inference uses FP32. [Base model](https://huggingface.co/microsoft/deberta-v3-base) · [Inference code](https://github.com/deslopper/deslopper/blob/v0.4.0rc1/ih_editor/detectors.py)
+Each checkpoint uses Microsoft DeBERTa-v3-base with 12 Transformer layers and a hidden size of 768. The encoder and output head together have about **184 million parameters per checkpoint**. Inference uses FP32. [Base model](https://huggingface.co/microsoft/deberta-v3-base) · [Inference code](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/ih_editor/detectors.py)
 
 The passage models average the unpadded token representations, then apply an output head. Scalar, Expanded, and Ranker use a scalar sigmoid output. MLL uses a three-way softmax. CORAL uses two ordered thresholds to produce the three fractions. Each family averages its checkpoints’ predictions. These five families read the first **512 tokens**, including special tokens. Their output includes the token count and a `truncated` flag.
 
@@ -115,7 +117,7 @@ deslopper fetch models --repo Deslopper/deslopper-models --revision 79b85c2a5e98
 
 ## Authors, citation, and licenses
 
-Siva Rajesh Kasa (lead author), Santhosh Kumar Kasa, and Owais Makroo. The Deslopper code and detector weights use Apache 2.0. Microsoft’s base files retain their MIT license. [Apache 2.0](https://huggingface.co/Deslopper/deslopper-models/blob/main/LICENSE) · [Microsoft license](https://huggingface.co/Deslopper/deslopper-models/blob/main/licenses/DeBERTa-LICENSE.txt) · [GitHub Issues](https://github.com/deslopper/deslopper/issues)
+Siva Rajesh Kasa (lead author), Santhosh Kumar Kasa, and Owais Makroo. The authors offer the Deslopper detector weights under the Deslopper Noncommercial License 1.0. Commercial use is prohibited under this license. These same weights were previously released under Apache 2.0, and that grant remains valid. Microsoft’s base files retain their MIT license. [Current license](LICENSE) · [Earlier Apache-licensed revision](https://huggingface.co/Deslopper/deslopper-models/tree/ef13ae1510612bc8568e46c126275eb0e669466f) · [Microsoft license](https://huggingface.co/Deslopper/deslopper-models/blob/main/licenses/DeBERTa-LICENSE.txt) · [GitHub Issues](https://github.com/deslopper/deslopper/issues)
 
 ### Citation
 

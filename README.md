@@ -2,6 +2,8 @@
 
 Deslopper analyzes complete documents and revises them through coarse-to-fine revision. It runs five ordered passes from argument structure, grounded clarification, and discourse flow down to sentence construction and word choice while checking scientific commitments against the source.
 
+This release is for noncommercial use only. [License](LICENSE)
+
 ## Install
 
 Deslopper requires Python 3.11 or 3.12. The Python package is platform independent. Automated checks cover Linux, macOS, and Windows. Large language-analysis dependencies may have platform-specific upstream availability.
@@ -139,4 +141,4 @@ https://github.com/deslopper/deslopper/issues
 
 ## Licenses
 
-The code and seven Deslopper model families use Apache License 2.0. Original documentation and public corpus-level data use CC BY 4.0. CC0 material remains CC0. Third-party files retain their own licenses. See `NOTICE` and `DATA_LICENSE.md`.
+Starting with 0.4.0rc2, the authors offer their code, plugins, detector weights, documentation, and original corpus-level material under the Deslopper Noncommercial License 1.0. Commercial use is prohibited, including internal evaluation or training to develop a commercial product. Earlier releases and grants remain available under their original terms. The reference papers, published Deslopper paper, and third-party components retain their respective licenses. [License](LICENSE) · [Data licenses](DATA_LICENSE.md) · [Notices](NOTICE)

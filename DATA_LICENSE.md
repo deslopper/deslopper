@@ -1,8 +1,7 @@
-# Data and documentation license
+# Data and documentation licenses
 
-Deslopper documentation and original corpus-level data are licensed under the Creative Commons Attribution 4.0 International license:
-https://creativecommons.org/licenses/by/4.0/
+From Deslopper 0.4.0rc2, the authors offer their original documentation and original corpus-level material under the [Deslopper Noncommercial License 1.0](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE). Commercial use is prohibited under this license. Earlier CC BY 4.0 grants continue to apply to material distributed under those terms.
 
-Each paper excerpt remains subject to the license recorded for that paper. CC0 material retains its CC0 status. The distributed reference corpus contains only material recorded as CC BY 4.0 or CC0, with title, authors, source URL, and license URL in the attribution file.
+The 9,429 reference paragraphs come from 268 papers. Each excerpt retains the terms in the corpus attribution file. Of the papers, 257 use CC BY 4.0 and 11 use CC0. The published Deslopper paper is CC BY 4.0. [Corpus attribution](https://huggingface.co/datasets/Deslopper/deslopper-corpus/blob/main/corpus/attribution.csv) · [Deslopper paper](https://arxiv.org/abs/2612.41139)
 
-This license does not apply to third-party model weights or software. Their manifests identify their original terms.
+Third-party software, base-model files, and word lists retain their own licenses. Their notices accompany the respective distributions.

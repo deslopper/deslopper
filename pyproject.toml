@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deslopper"
-version = "0.4.0rc1"
+version = "0.4.0rc2"
 description = "Whole-document linguistic analysis and coarse-to-fine revision"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license = "LicenseRef-Deslopper-Noncommercial-1.0"
+license-files = ["LICENSE", "NOTICE", "DATA_LICENSE.md", "licenses/Apache-2.0.txt"]
 authors = [
   {name = "Siva Rajesh Kasa"},
   {name = "Santhosh Kasa"},

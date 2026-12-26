@@ -136,7 +136,7 @@ def build_parser():
     choice = fetch.add_mutually_exclusive_group(required=True)
     choice.add_argument('--repo'); choice.add_argument('--snapshot', type=Path)
     fetch.add_argument('--revision')
-    parser.add_argument('--version', action='version', version='deslopper 0.4.0rc1')
+    parser.add_argument('--version', action='version', version='deslopper 0.4.0rc2')
     return parser
 
 

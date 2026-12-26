@@ -1,9 +1,9 @@
 ---
 name: deslopper
 description: Analyze and revise a complete document through coarse-to-fine revision while preserving its scientific content.
-license: Apache-2.0
+license: LicenseRef-Deslopper-Noncommercial-1.0
 metadata:
-  version: "0.4.0rc1"
+  version: "0.4.0rc2"
 ---
 
 # Deslopper
@@ -38,3 +38,5 @@ The optional Archiewood list is not redistributed. Its source is https://github.
 The run directory contains the source, findings, retrieved human examples, each pass, the final text for every section, a call ledger, progress records, `report.json`, and `report.md`. Rerunning with the same run directory resumes completed passes.
 
 AI detector scores do not select the text. The seven local models are optional measurements available through `deslopper detect`.
+
+This release is for noncommercial use only. [License](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE)
