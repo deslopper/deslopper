@@ -30,15 +30,15 @@ For an existing installation, `deslopper doctor` checks dependencies and local l
 For manual installation, download the reference paragraphs and linguistic data from the [public corpus](https://huggingface.co/datasets/Deslopper/deslopper-corpus).
 
 ```text
-deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
-deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
+deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0
+deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0
 ```
 
 To use the [seven optional local models](https://huggingface.co/Deslopper/deslopper-models), install their Python dependencies and download the weights (18.8 GB).
 
 ```text
 python -m pip install ".[detectors]"
-deslopper fetch models --repo Deslopper/deslopper-models --revision 79b85c2a5e987d15a36beaac1d6bcef03fa53c75
+deslopper fetch models --repo Deslopper/deslopper-models --revision 91094cf8947895541a9515c33fb66033e6f54174
 ```
 
 A GPU is optional. CPU execution is supported.

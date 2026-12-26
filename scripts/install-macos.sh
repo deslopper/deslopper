@@ -87,7 +87,7 @@ stanza.download("en", processors="tokenize,pos,lemma,depparse")
 PY
 
 export PATH="$PWD/.venv/bin:$PATH"
-revision=ac1c701c31c09d534d01c42c498cd41035136416
+revision=622acc1f94eee95a65f1ba76aefcd25cb9607be0
 for group in corpus evidence; do
     echo "Preparing Deslopper $group"
     deslopper fetch "$group" --repo Deslopper/deslopper-corpus --revision "$revision"

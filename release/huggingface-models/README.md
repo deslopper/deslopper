@@ -31,7 +31,7 @@ from huggingface_hub import snapshot_download
 
 snapshot_download(
     "Deslopper/deslopper-models",
-    revision="79b85c2a5e987d15a36beaac1d6bcef03fa53c75",
+    revision="91094cf8947895541a9515c33fb66033e6f54174",
     allow_patterns=["models/base/*", "models/coral/*", "models/manifest.json"],
     local_dir="deslopper-files",
 )
@@ -110,7 +110,7 @@ We scored the 48 evaluation paragraphs (132 to 274 tokens per paragraph with the
 The checkpoint sizes exclude **0.38 GB** shared by all families in `models/base/`. All model files together occupy **18.79 GB**. Repeat `--model` to run multiple downloaded families. To install all seven with checksum verification, use the command below. With a new Hugging Face cache, allow about **38 GB** for the cached download and the verified local copy.
 
 ```bash
-deslopper fetch models --repo Deslopper/deslopper-models --revision 79b85c2a5e987d15a36beaac1d6bcef03fa53c75
+deslopper fetch models --repo Deslopper/deslopper-models --revision 91094cf8947895541a9515c33fb66033e6f54174
 ```
 
 [Weight files and SHA-256 checksums](https://huggingface.co/Deslopper/deslopper-models/blob/main/models/manifest.json) · [Benchmark results](https://huggingface.co/Deslopper/deslopper-models/blob/main/evaluation/released-models.json)
