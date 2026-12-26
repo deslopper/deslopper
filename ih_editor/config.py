@@ -62,3 +62,13 @@ def save(data: dict, path: Path | str | None = None) -> Path:
 def resolve_assets(config: dict, cli_assets: Path | None = None) -> Path:
     value = cli_assets or config.get("assets") or os.getenv("IH_ASSETS") or default_data_path() / "assets"
     return Path(value).expanduser().resolve()
+
+
+def reference_paths(saved: dict) -> list[str]:
+    paths = []
+    mode = saved.get("reference_mode", "academic_ml")
+    if mode in {"academic_ml", "combined"}:
+        paths.append(str(resolve_assets(saved) / "corpus" / "reference.sqlite"))
+    if mode in {"user", "combined"} and saved.get("user_reference"):
+        paths.append(saved["user_reference"])
+    return paths

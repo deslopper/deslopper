@@ -1,11 +1,15 @@
 """Command line interface for the standalone academic ML Deslopper."""
 import argparse
+from contextlib import contextmanager, redirect_stdout
 import datetime
 import hashlib
+import importlib.util
 import json
 import os
 import platform
 import sys
+import threading
+import time
 from pathlib import Path
 
 from deslopper import paragraph_loop as _pl
@@ -22,7 +26,7 @@ SECTIONS = ["abstract", "introduction", "related_work", "method", "results",
             "discussion", "limitations", "conclusion", "unknown"]
 REQUIRED_PROBES = ["numpy", "spacy", "spacy_transformers", "stanza", "benepar",
                    "fastcoref", "sklearn", "wordfreq", "textstat", "networkx",
-                   "nltk", "pyphen", "torch", "transformers", "isanlp_rst"]
+                   "nltk", "pyphen", "torch", "transformers", "isanlp_rst", "isanlp"]
 OPTIONAL_PROBES = REQUIRED_PROBES + ["boto3", "anthropic", "openai"]
 
 
@@ -299,7 +303,93 @@ def _ngram_status():
     return {"path_configured": bool(path), "exists": os.path.isfile(path)}
 
 
+# Combined weight files for the four discourse classifiers, FCoref and the RST
+# parser. Tokenizers, supporting models and language resources are additional.
+DOWNLOAD_ESTIMATE = ("The six analysis checkpoints total about 6.6 GB on a fresh install. "
+                     "Additional parser files are needed. Cached files are reused.")
+NLTK_CORPORA = ("wordnet", "cmudict", "stopwords")
+
+
+def _has_nltk_corpus(name):
+    from nltk import data
+    for suffix in ("", ".zip"):
+        try:
+            data.find(f"corpora/{name}{suffix}")
+            return True
+        except LookupError:
+            pass
+    return False
+
+
+@contextmanager
+def _progress(stage):
+    print(stage, file=sys.stderr, flush=True)
+    started = time.monotonic()
+    finished = threading.Event()
+
+    def report():
+        while not finished.wait(30):
+            print(f"{stage} ({int(time.monotonic() - started)} s elapsed)", file=sys.stderr, flush=True)
+
+    worker = threading.Thread(target=report, daemon=True)
+    worker.start()
+    try:
+        yield
+    finally:
+        finished.set()
+        worker.join()
+
+
 def cmd_doctor(args):
+    # Model libraries sometimes print their own progress to stdout.
+    with redirect_stdout(sys.stderr):
+        info = _doctor_report(args.deep, args.config)
+    print(json.dumps(info, indent=2))
+    return 0 if info["full_mode_ready"] else 1
+
+
+def _deep_validation(artifacts):
+    parser_errors = {}
+    print(DOWNLOAD_ESTIMATE, file=sys.stderr, flush=True)
+    probe = ("Our method improves accuracy by 4.2 percentage points across three benchmarks. "
+             "However, the gain does not hold for models below one billion parameters.")
+    try:
+        with _progress("Loading language parsers"):
+            analyzer, analyzer_failure = make_analyzer()
+        if analyzer_failure:
+            raise RuntimeError(analyzer_failure["error"])
+        parser_errors = dict(analyzer.engine.errors)
+        if analyzer.engine.nlp is None:
+            raise RuntimeError(parser_errors.get("spacy", "en_core_web_trf did not load"))
+        reference, register = load_reference_register()
+        with _progress("Running the full analysis on a sample paragraph"):
+            result = analyze_document(
+                probe, paper_id="doctor", analyzer=analyzer, artifacts=artifacts,
+                reference=reference, register=register, section="results")
+        result_summary = {
+            "status": "fail" if result["execution_failures"] or parser_errors else "pass",
+            "execution_failures": result["execution_failures"],
+            "finding_sources": sorted({row["source"] for row in result["findings"]}),
+            "findings": len(result["findings"]),
+            "whole_document_analysis": result.get("document_analysis") is not None,
+        }
+    except Exception as exc:
+        result_summary = {
+            "status": "error", "error": "%s: %s" % (type(exc).__name__, exc)}
+    return result_summary, parser_errors
+
+
+def _doctor_report(deep, config_path):
+    from ih_editor import config
+    saved = config.load(config_path)
+    assets = config.resolve_assets(saved)
+    for name, filename in (("DESLOP_NGRAM_REF", "human_ngram.json"),
+                           ("DESLOP_OPAQUE_MODIFIER_REF", "opaque_modifier_reference.json")):
+        path = assets / "evidence" / filename
+        if path.is_file():
+            os.environ.setdefault(name, str(path))
+    corpus = os.environ.get("DESLOP_REFERENCE_CORPUS")
+    reference_paths = corpus.split(os.pathsep) if corpus else config.reference_paths(saved)
     info = {
         "version": __version__, "python": platform.python_version(),
         "core_source": CORE_SOURCE, "default_mode": "full",
@@ -311,6 +401,8 @@ def cmd_doctor(args):
             "DESLOP_HF_HOME": bool(os.environ.get("DESLOP_HF_HOME")),
         },
     }
+    info["reference_corpus_found"] = bool(reference_paths) and all(
+        Path(path).is_file() for path in reference_paths)
     for module in ["deslopper.paragraph_loop", "deslopper.native_rewrite",
                    "deslopper.preservation_contract", "deslopper.candidate_selector",
                    "deslopper.call_ledger", "deslopper.paragraph_plan",
@@ -326,10 +418,12 @@ def cmd_doctor(args):
                                    (provider.check() or ["configured"]))
     for module in OPTIONAL_PROBES:
         try:
-            __import__(module)
+            backend = __import__(module)
+            if module == "torch" and not callable(getattr(backend.jit, "script", None)):
+                raise AttributeError("torch.jit.script is missing in torch " + backend.__version__)
             info["optional_backends"][module] = "available"
         except Exception as exc:
-            info["optional_backends"][module] = "unavailable: %s" % type(exc).__name__
+            info["optional_backends"][module] = "unavailable: %s: %s" % (type(exc).__name__, exc)
     try:
         artifacts = load_artifacts()
         info["artifacts"] = {"loaded": sorted(artifacts), "count": len(artifacts)}
@@ -347,55 +441,41 @@ def cmd_doctor(args):
     except Exception as exc:
         info["capability_register"] = {"error": "%s: %s" % (type(exc).__name__, exc)}
     blockers = [k for k, value in info["core"].items() if value != "ok"]
-    info["deep_validation"] = {"status": "not_run"}
-    if args.deep:
-        probe = ("Our method improves accuracy by 4.2 percentage points across three benchmarks. "
-                 "However, the gain does not hold for models below one billion parameters.")
-        try:
-            analyzer, analyzer_failure = make_analyzer()
-            if analyzer_failure:
-                raise RuntimeError(analyzer_failure["error"])
-            reference, register = load_reference_register()
-            artifacts = load_artifacts()
-            result = analyze_document(
-                probe, paper_id="doctor", analyzer=analyzer, artifacts=artifacts,
-                reference=reference, register=register, section="results")
-            info["deep_validation"] = {
-                "status": "pass" if not result["execution_failures"] else "fail",
-                "execution_failures": result["execution_failures"],
-                "finding_sources": sorted({row["source"] for row in result["findings"]}),
-                "findings": len(result["findings"]),
-                "whole_document_analysis": result.get("document_analysis") is not None,
-            }
-        except Exception as exc:
-            info["deep_validation"] = {
-                "status": "error", "error": "%s: %s" % (type(exc).__name__, exc)}
     blockers.extend(module for module in REQUIRED_PROBES
-                    if info["optional_backends"].get(module) != "available")
-    try:
-        import importlib.util
-        spacy_model = importlib.util.find_spec("en_core_web_trf") is not None
-    except Exception:
-        spacy_model = False
-    info["spacy_model_en_core_web_trf"] = spacy_model
-    if not spacy_model:
-        blockers.append("en_core_web_trf")
+                    if info["optional_backends"][module] != "available")
+    for name in ("en_core_web_sm", "en_core_web_trf"):
+        installed = importlib.util.find_spec(name) is not None
+        info["spacy_model_" + name] = installed
+        if not installed:
+            blockers.append(f"{name} (python -m spacy download {name})")
+    if info["optional_backends"]["nltk"] == "available":
+        info["nltk_corpora"] = {name: _has_nltk_corpus(name) for name in NLTK_CORPORA}
+        for name, found in info["nltk_corpora"].items():
+            if not found:
+                blockers.append(f"{name} (python -m nltk.downloader {name})")
+
     if info.get("capability_register", {}).get("rows") != 525:
         blockers.append("525-row capability register")
     if info.get("artifacts", {}).get("count", 0) < 19:
         blockers.append("bundled artifact plugins")
-    if args.deep and info["deep_validation"].get("status") != "pass":
-        blockers.append("deep full-suite validation")
     if not info["human_ngram"]["exists"]:
         blockers.append("human n-gram reference")
-    if not info["required_environment"]["DESLOP_REFERENCE_CORPUS"]:
-        blockers.append("DESLOP_REFERENCE_CORPUS")
+    if not info["reference_corpus_found"]:
+        blockers.append("reference corpus (deslopper fetch corpus or set DESLOP_REFERENCE_CORPUS)")
+
+    info["first_run_downloads"] = DOWNLOAD_ESTIMATE
+    info["deep_validation"] = {"status": "not_run"}
+    if deep and blockers:
+        info["deep_validation"] = {"status": "blocked", "blockers": list(blockers)}
+    elif deep:
+        info["deep_validation"], info["parser_errors"] = _deep_validation(artifacts)
+    if deep and info["deep_validation"]["status"] in ("fail", "error"):
+        blockers.append("deep full-suite validation")
     from deslopper.native_rewrite import CHAT_DERIVED_DATA_MESSAGE
     info["chat_derived_word_lists"] = CHAT_DERIVED_DATA_MESSAGE
     info["full_mode_ready"] = not blockers
     info["blockers"] = blockers
-    print(json.dumps(info, indent=2))
-    return 0 if info["full_mode_ready"] else 1
+    return info
 
 
 def cmd_setup(args):
@@ -470,6 +550,7 @@ def build_parser():
     setup.add_argument("--accept-model-licenses", action="store_true",
                        help="acknowledge the external model licenses listed in README")
     doctor = sub.add_parser("doctor", help="report exact full-mode dependencies and blockers")
+    doctor.add_argument("--config", help="use reference paths from this project configuration")
     doctor.add_argument("--deep", action="store_true",
                         help="load models and execute every artifact on a known probe")
     return parser

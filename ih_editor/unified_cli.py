@@ -1,6 +1,7 @@
 """Single public command for every Deslopper client."""
 from __future__ import annotations
 
+import os
 import sys
 
 FULLMODE_COMMANDS = {"rewrite", "doctor", "setup-models"}
@@ -26,14 +27,9 @@ def main(argv=None):
             if "--calibration" not in args and saved.get("user_calibration"):
                 args.extend(["--calibration", saved["user_calibration"]])
             if "--reference-corpus" not in args:
-                refs = []
-                assets = config.resolve_assets(saved)
-                if mode in {"academic_ml", "combined"}:
-                    refs.append(str(assets / "corpus" / "reference.sqlite"))
-                if mode in {"user", "combined"} and saved.get("user_reference"):
-                    refs.append(saved["user_reference"])
+                refs = config.reference_paths(saved)
                 if refs:
-                    args.extend(["--reference-corpus", __import__("os").pathsep.join(refs)])
+                    args.extend(["--reference-corpus", os.pathsep.join(refs)])
         from deslop_fullmode.cli import main as fullmode_main
         return fullmode_main(args)
     from ih_editor.cli import main as editor_main

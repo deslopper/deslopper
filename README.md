@@ -12,7 +12,20 @@ cd deslopper
 python -m pip install ".[analysis,hub]"
 ```
 
-Download the reference paragraphs and linguistic data from the [public corpus](https://huggingface.co/datasets/Deslopper/deslopper-corpus).
+On macOS, you can install the analysis package, reference data, and language models together. From the cloned repository, run
+
+```sh
+bash scripts/install-macos.sh --codex
+source .venv/bin/activate
+```
+
+Omit `--codex` to install Deslopper alone. The script uses Python 3.11 or 3.12 and keeps the package in `.venv`. On Apple Silicon the analysis package uses PyTorch 2.10.0. The six analysis checkpoints total about 6.6 GB. The language parsers and Python packages require additional space. You can rerun the script after a download fails.
+
+If Terminal cannot find the Codex CLI, the script checks the Codex and ChatGPT application bundles. For a different location, set `CODEX_BIN` to the executable’s full path. You can also install the standalone CLI. [Codex CLI installation](https://developers.openai.com/codex/cli/)
+
+For an existing installation, `deslopper doctor` checks dependencies and local language resources. Run `deslopper doctor --deep` to exercise the parsers on a sample paragraph. Progress appears in the terminal, and the JSON report lists initialization errors by component.
+
+For manual installation, download the reference paragraphs and linguistic data from the [public corpus](https://huggingface.co/datasets/Deslopper/deslopper-corpus).
 
 ```text
 deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416

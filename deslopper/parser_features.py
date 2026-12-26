@@ -316,8 +316,7 @@ class Engine:
         if use_gpu:
             try:
                 import spacy
-                spacy.prefer_gpu()
-                self.backends["gpu"] = True
+                self.backends["gpu"] = spacy.prefer_gpu()
             except Exception as exc:
                 self.errors["gpu"] = repr(exc)
 
@@ -360,7 +359,9 @@ class Engine:
         if want_coref:
             try:
                 from fastcoref import FCoref
-                self.coref = FCoref(device="cuda:0" if use_gpu else "cpu")
+                import torch
+                device = "cuda:0" if use_gpu and torch.cuda.is_available() else "cpu"
+                self.coref = FCoref(device=device)
                 self.backends["coref"] = "fastcoref"
             except Exception as exc:
                 self.errors["coref"] = repr(exc)

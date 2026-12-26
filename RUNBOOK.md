@@ -11,6 +11,17 @@
 
 Local model scores are optional. Install `deslopper[detectors]`, download the seven-model asset group, enable detectors in the project configuration, and rerun `deslopper verify --group models`.
 
+### macOS troubleshooting
+
+| Symptom | What to do in the active virtual environment |
+| --- | --- |
+| PyTorch reports a missing `torch.jit.script` on Apple Silicon | Run `python -m pip install "torch==2.10.0"` and restart Deslopper. |
+| spaCy cannot load an English model | Run `python -m spacy download en_core_web_sm` and `python -m spacy download en_core_web_trf`. |
+| NLTK cannot find a corpus | Run `python -m nltk.downloader -e wordnet cmudict stopwords`. |
+| NLTK reports `CERTIFICATE_VERIFY_FAILED` | Run `python -m pip install --upgrade certifi`, then `export SSL_CERT_FILE="$(python -m certifi)"` in the same terminal. If you use an organizational certificate bundle, set `SSL_CERT_FILE` to that bundle instead. |
+| The RST parser cannot import `isanlp` | Install the analysis dependencies from the current checkout with `python -m pip install ".[analysis]"`. This installs both ISA NLP and its RST parser. |
+| The Codex CLI is outside Terminal’s search path | Run `CODEX_BIN="/full/path/to/codex" bash scripts/install-macos.sh --codex` from the checkout. |
+
 ## Complete-document run
 
 Use one durable work directory per document. Do not reuse it for different source bytes.
