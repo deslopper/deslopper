@@ -1,5 +1,6 @@
 include LICENSE NOTICE README.md RUNBOOK.md DATA_LICENSE.md CITATION.cff CITATION.bib
 recursive-include plugins *.json *.md
+include scripts/install-macos.sh
 recursive-include tests *.py
 recursive-include skills *.md
 prune release-assets
