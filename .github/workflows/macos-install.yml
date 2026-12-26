@@ -22,7 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install and run deep validation on Apple Silicon
+      - name: Install the Codex CLI outside PATH
+        run: npm install --prefix "$RUNNER_TEMP/codex-cli" @openai/codex
+      - name: Install Deslopper and its Codex plugin on Apple Silicon
         env:
           PYTHON: python3.11
-        run: bash scripts/install-macos.sh
+        run: CODEX_BIN="$RUNNER_TEMP/codex-cli/node_modules/.bin/codex" bash scripts/install-macos.sh --codex

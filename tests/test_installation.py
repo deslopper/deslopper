@@ -52,10 +52,12 @@ class InstallationTests(unittest.TestCase):
         import torch
         from isanlp_rst.parser import Parser
         from isanlp import annotation
+        from sentencepiece import sentencepiece_model_pb2
 
         self.assertEqual(torch.__version__.split("+")[0], "2.10.0")
         self.assertTrue(callable(torch.jit.script))
         self.assertTrue(callable(Parser))
+        self.assertIsNotNone(sentencepiece_model_pb2.ModelProto())
         self.assertTrue(hasattr(annotation, "Token"))
 
     @unittest.skipIf(sys.platform == "win32", "macOS shell script")
