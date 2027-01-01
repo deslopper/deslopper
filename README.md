@@ -1,5 +1,9 @@
 # Deslopper
 
+- **Live Web App (58 fields, Zero retention):** [https://deslopper.ai](https://deslopper.ai/)
+- **Project Page & Paper (`arXiv:2612.41139`):** [https://deslopper.github.io](https://deslopper.github.io/) · [Paper PDF](https://deslopper.github.io/paper/)
+- **Hosted Beta API & Agent Rewriting Skill:** [Request a free beta API key](https://forms.gle/aEmgmcxthP8ecQwQ8) · [Lightweight PyPI CLI (`pip install deslopper`)](https://pypi.org/project/deslopper/)
+
 Deslopper analyzes complete documents and revises them through coarse-to-fine revision. It runs five ordered passes from argument structure, grounded clarification, and discourse flow down to sentence construction and word choice while checking scientific commitments against the source.
 
 This release is for noncommercial use only. [License](LICENSE)
